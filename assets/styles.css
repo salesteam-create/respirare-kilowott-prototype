@@ -85,7 +85,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* hero */
 .hero{padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(48px,6vw,88px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
-.hero h1{max-width:13ch}
+.hero h1{max-width:none;font-size:clamp(38px,4vw,54px)}
+@media(min-width:961px){.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr);gap:48px}}
 .hero .lead{margin-top:22px}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .ticks{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:12px}
