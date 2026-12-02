@@ -97,43 +97,71 @@
       ['Regnskap', 'Løpende bokføring'], ['Lønn', 'Lønn og A-melding'], ['Årsoppgjør', 'Skatt og årsregnskap'],
       ['CFO Partner', 'Rådgivning og styring'], ['HR og HMS', 'Personal og arbeidsmiljø'], ['ERP og systemer', 'Business Central m.fl.']
     ];
+    const icons = [
+      '<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/>',
+      '<rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M16 13h2M3 10h18"/>',
+      '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8.5 15l2 2 4-4"/>',
+      '<path d="M4 20V10M10 20V5M16 20v-7M21 20H3"/>',
+      '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.7-3.4 3-5.3 6-5.3s5.3 1.9 6 5.3"/><path d="M16 5a3 3 0 010 6M18 14c1.8.6 2.8 2.3 3.2 4.8"/>',
+      '<rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>'
+    ];
+    // labels sit in pills under each disc; widths follow the (possibly translated) text
+    const fitPills = () => hub.querySelectorAll('.hub-node').forEach(g => {
+      const ts = [...g.querySelectorAll('text')], rect = g.querySelector('.hub-pill');
+      if (!rect || !ts.length) return;
+      const w = Math.max(...ts.map(t => t.getComputedTextLength())) + 26;
+      rect.setAttribute('width', w.toFixed(1)); rect.setAttribute('x', (+rect.dataset.cx - w / 2).toFixed(1));
+    });
     const draw = () => {
       const W = hub.clientWidth, H = hub.clientHeight, cx = W / 2, cy = H / 2;
-      const nr = Math.max(44, Math.min(W, H) * 0.115), R = Math.min(W, H) / 2 - nr - 4;
-      const small = W < 420;
-      let s = `<circle class="breath" cx="${cx}" cy="${cy}" r="${R * 0.62}" fill="none" stroke="#c9d4bf" stroke-opacity=".35" stroke-width="1.5"/>`;
-      s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgb(255 255 255 / .14)" stroke-dasharray="3 6"/>`;
+      const small = W < 420, m = Math.min(W, H);
+      const rd = Math.max(22, m * 0.052);                 // icon disc radius
+      const ph = small ? 26 : 44;                          // pill height
+      const R = Math.min(m / 2 - rd - ph - 14, W / 2 - (small ? 58 : 92));
+      const cr = small ? m * 0.1 : Math.max(44, m * 0.125);                  // centre sun radius
+      let s = '<defs><radialGradient id="hubSun" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f9a888"/><stop offset=".6" stop-color="#f58358"/><stop offset="1" stop-color="#d9653c"/></radialGradient>'
+        + '<radialGradient id="hubGlow"><stop offset="0" stop-color="#f58358" stop-opacity=".35"/><stop offset="1" stop-color="#f58358" stop-opacity="0"/></radialGradient></defs>';
+      s += `<circle cx="${cx}" cy="${cy}" r="${(cr * 2.6).toFixed(1)}" fill="url(#hubGlow)"/>`;
+      s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgb(243 239 231 / .16)" stroke-dasharray="2 7" stroke-linecap="round"/>`;
       const pts = items.map((it, k) => { const a = -Math.PI / 2 + k * Math.PI * 2 / items.length; return [cx + R * Math.cos(a), cy + R * Math.sin(a), it]; });
-      // clock dial: 60 ticks between the centre and the orbit, 12 of them longer
-      const t0 = nr * 1.25 + 14, t1 = R - nr - 10;
+      // clock dial between the sun and the orbit
+      const t1 = R - rd - 12;
       let ticks = '';
       for (let k = 0; k < 60; k++) {
         const ang = k * Math.PI / 30, major = k % 5 === 0;
-        const r0 = major ? t1 - 14 : t1 - 7, x0 = cx + r0 * Math.cos(ang), y0 = cy + r0 * Math.sin(ang), x1 = cx + t1 * Math.cos(ang), y1 = cy + t1 * Math.sin(ang);
-        ticks += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="rgb(243 239 231 / ${major ? .5 : .2})" stroke-width="${major ? 2 : 1}" stroke-linecap="round"/>`;
+        const r0 = major ? t1 - 12 : t1 - 6;
+        ticks += `<line x1="${(cx + r0 * Math.cos(ang)).toFixed(1)}" y1="${(cy + r0 * Math.sin(ang)).toFixed(1)}" x2="${(cx + t1 * Math.cos(ang)).toFixed(1)}" y2="${(cy + t1 * Math.sin(ang)).toFixed(1)}" stroke="rgb(243 239 231 / ${major ? .42 : .14})" stroke-width="${major ? 1.8 : 1}" stroke-linecap="round"/>`;
       }
       s += `<g class="hub-dial">${ticks}</g>`;
+      // clock hand
+      const hl = t1 - 16;
+      s += `<g class="hub-hand"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${(cy - hl).toFixed(1)}" stroke="#f58358" stroke-width="2" stroke-linecap="round"/><circle cx="${cx}" cy="${(cy - hl).toFixed(1)}" r="4.5" fill="#f58358"/></g>`;
       s += `<g class="hub-orbit" data-cx="${cx}" data-cy="${cy}">`;
-      pts.forEach(([x, y]) => s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgb(255 255 255 / .22)" stroke-width="1.5"/>`);
+      pts.forEach(([x, y]) => s += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgb(243 239 231 / .1)" stroke-width="1"/>`);
       pts.forEach(([x, y, [t, sub]], k) => {
+        const py = y + rd + 8;
         s += `<g class="hub-node" style="--i:${k}" data-a="${(-90 + k * 360 / items.length)}">`;
-        s += `<circle cx="${x}" cy="${y}" r="${nr}" fill="#3d4538" stroke="rgb(255 255 255 / .2)"/>`;
-        s += `<text x="${x}" y="${y + (small ? 5 : -2)}" text-anchor="middle" fill="#f3efe7" style="font-size:${small ? 12.5 : 14.5}px">${t}</text>`;
-        if (!small) s += `<text x="${x}" y="${y + 17}" text-anchor="middle" fill="#d3ccbf" style="font-weight:400;font-size:12px">${sub}</text>`;
+        s += `<circle class="hub-disc" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rd.toFixed(1)}"/>`;
+        const sc = (rd * 1.05 / 24).toFixed(3);
+        s += `<g class="hub-ico" transform="translate(${(x - rd * 0.525).toFixed(1)} ${(y - rd * 0.525).toFixed(1)}) scale(${sc})">${icons[k]}</g>`;
+        s += `<rect class="hub-pill" data-cx="${x.toFixed(1)}" x="${(x - 60).toFixed(1)}" y="${py.toFixed(1)}" width="120" height="${ph}" rx="${ph / 2}"/>`;
+        s += `<text class="hub-t" x="${x.toFixed(1)}" y="${(py + (small ? 17 : 19)).toFixed(1)}" text-anchor="middle">${t}</text>`;
+        if (!small) s += `<text class="hub-s" x="${x.toFixed(1)}" y="${(py + 35).toFixed(1)}" text-anchor="middle">${sub}</text>`;
         s += `</g>`;
       });
       s += `</g>`;
-      const cr = nr * 1.25;
-      // clock hand: from the centre to just inside the orbit, with a coral tip
-      s += `<g class="hub-hand"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - (R - nr - 4)}" stroke="#f58358" stroke-width="2" stroke-linecap="round"/><circle cx="${cx}" cy="${cy - (R - nr - 4)}" r="5" fill="#f58358"/></g>`;
+      // the sun: halo rings that breathe, then the core
       s += `<g class="hub-core">`;
-      s += `<circle cx="${cx}" cy="${cy}" r="${cr}" fill="#f58358"/>`;
-      s += `<text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="#20120a" style="font-size:${small ? 13 : 16}px;font-weight:700">Din bedrift</text>`;
-      s += `<text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#3a1d0c" style="font-size:${small ? 11.5 : 13}px;font-weight:500">én kontaktperson</text>`;
+      s += `<circle class="hub-halo h1" cx="${cx}" cy="${cy}" r="${(cr * 1.22).toFixed(1)}"/><circle class="hub-halo h2" cx="${cx}" cy="${cy}" r="${(cr * 1.45).toFixed(1)}"/>`;
+      s += `<circle cx="${cx}" cy="${cy}" r="${cr.toFixed(1)}" fill="url(#hubSun)"/>`;
+      s += `<text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="#20120a" style="font-size:${small ? 11.5 : 16}px;font-weight:700">Din bedrift</text>`;
+      s += `<text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#3a1d0c" style="font-size:${small ? 9.5 : 13}px;font-weight:500">én kontaktperson</text>`;
       s += `</g>`;
       hub.querySelector('svg').innerHTML = s;
       window.respirareI18n?.apply(hub);
+      fitPills();
     };
+    document.addEventListener('click', e => { if (e.target.closest('.lang button')) setTimeout(fitPills, 30); });
     const hubRO = new ResizeObserver(draw); hubRO.observe(hub);
   }
 

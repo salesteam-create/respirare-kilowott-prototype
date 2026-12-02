@@ -539,3 +539,30 @@ html.motion .vs:not(.play) .vs-us li .vs-ico{scale:0}
 
 /* shorter scroll zoom so the form arrives sooner */
 @media(min-width:961px){html.motion .hx{height:140vh}}
+
+/* ================= "one partner": glowing sun, icon discs, label pills ================= */
+.hub-wrap{position:relative}
+#hub{max-width:600px}
+#hub .hub-disc{fill:#3d4538;stroke:rgb(243 239 231 / .22);stroke-width:1.2;transition:fill .6s ease,stroke .6s ease}
+#hub .hub-ico{fill:none;stroke:#f3efe7;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .6s}
+#hub .hub-pill{fill:rgb(20 22 18 / .55);stroke:rgb(243 239 231 / .12);transition:fill .6s,stroke .6s}
+#hub .hub-t{fill:#f7f4ef;font:600 14px Montserrat,sans-serif}
+#hub .hub-s{fill:#bfb8ab;font:400 11.5px Montserrat,sans-serif}
+#hub .hub-node.lit{scale:1}
+#hub .hub-node.lit .hub-disc{fill:#f58358;stroke:#f9a888}
+#hub .hub-node.lit .hub-ico{stroke:#20120a}
+#hub .hub-node.lit .hub-pill{fill:rgb(245 131 88 / .2);stroke:#f58358}
+#hub .hub-halo{fill:none;stroke:#f58358;transform-box:fill-box;transform-origin:center;animation:hub-breathe 4.5s ease-out infinite}
+#hub .hub-halo.h1{stroke-opacity:.45}
+#hub .hub-halo.h2{stroke-opacity:.25;animation-delay:2.25s}
+@keyframes hub-breathe{0%{scale:.86;opacity:0}30%{opacity:1}100%{scale:1.25;opacity:0}}
+#hub .hub-core{animation:none}
+/* the four reasons as glass cards */
+.why{gap:12px}
+.why>div{padding:16px 18px;border-radius:18px;background:rgb(255 255 255 / .04);border:1px solid rgb(255 255 255 / .08);transition:background .4s,transform .5s cubic-bezier(.19,1,.22,1),border-color .4s}
+.why>div:hover{background:rgb(255 255 255 / .07);border-color:rgb(245 131 88 / .45);transform:translateX(6px)}
+.why .n{border:0!important;background:#f58358;color:#20120a!important;font-weight:700}
+.why>div:hover .n{background:#f9a888!important;color:#20120a!important}
+@media(prefers-reduced-motion:reduce){#hub .hub-halo{animation:none;opacity:.4}}
+#hub .hub-pill{fill:#22261f}
+#hub .hub-node.lit .hub-pill{fill:#4a3127}
