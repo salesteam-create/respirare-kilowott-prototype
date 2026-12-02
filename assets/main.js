@@ -81,7 +81,7 @@
       const box = f.closest('.form-card');
       const done = document.createElement('div');
       done.className = 'done';
-      done.innerHTML = '<div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h3></h3><p>Du får en bekreftelse på e-post, og en autorisert regnskapsfører tar kontakt innen én arbeidsdag.</p><p style="font-size:13px">Prototype: ingenting er sendt. I ferdig løsning går skjemaet rett inn i CRM med kilde (Google Ads, organisk, LinkedIn).</p>';
+      done.innerHTML = '<div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h3></h3><p>Du får en bekreftelse på e-post, og en autorisert regnskapsfører tar kontakt med deg.</p><p style="font-size:13px">Prototype: ingenting er sendt. I ferdig løsning går skjemaet rett inn i CRM med kilde (Google Ads, organisk, LinkedIn).</p>';
       done.querySelector('h3').textContent = name ? `Takk, ${name}!` : 'Takk for henvendelsen!';
       f.replaceWith(done);
       window.respirareI18n?.apply(done);
