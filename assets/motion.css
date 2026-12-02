@@ -404,3 +404,58 @@ html.motion.loaded .h-orb{opacity:1}
 @media(max-width:960px){.hero-bg{width:auto;-webkit-mask-image:radial-gradient(90% 80% at 50% 55%,#000 40%,transparent 85%);mask-image:radial-gradient(90% 80% at 50% 55%,#000 40%,transparent 85%)}.h-orb.o1{width:80vw;right:-10%;top:30%}.h-orb.o2{width:60vw;right:40%}.h-orb.o3{display:none}}
 @media(max-width:760px){.hero-card{transform:translateY(calc(var(--hp) * -30px)) rotateZ(-4deg)}.hero-stage .float.f2{transform:translateY(calc(var(--hp) * -50px))}}
 @media(prefers-reduced-motion:reduce){.h-orb,.hero-bg,.hero-card,.hero-stage .float.f2,.hero-stage .hero-photo{transform:none!important}.hero-card{rotate:-4deg}}
+
+/* ================= quote band: fun and eye-catching ================= */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.hero:has(+ .quote-band){padding-bottom:calc(clamp(72px,9vw,140px) + 44px)}
+.quote-band{position:relative;isolation:isolate;overflow:hidden;background:var(--fjord)!important;color:#f3efe7;border:0!important;border-radius:44px 44px 0 0;margin-top:-44px;z-index:2}
+.quote-band::before,.quote-band::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;animation:q-drift 18s ease-in-out infinite alternate}
+.quote-band::before{width:min(60vw,760px);aspect-ratio:1;left:-14%;top:-30%;background:radial-gradient(closest-side,color-mix(in srgb,#f58358 30%,transparent),transparent)}
+.quote-band::after{width:min(50vw,640px);aspect-ratio:1;right:-10%;bottom:-40%;background:radial-gradient(closest-side,rgb(201 212 191 / .22),transparent);animation-duration:22s;animation-direction:alternate-reverse}
+@keyframes q-drift{from{translate:0 0}to{translate:8% 10%}}
+.quote-band h2{color:#f7f4ef}
+.quote-band .lead{color:rgb(243 239 231 / .78)}
+.q-head{display:flex;align-items:center;gap:18px}
+.q-watch{flex:none;width:clamp(56px,6vw,76px);height:auto}
+.q-watch .hand{transform-origin:32px 36px;animation:q-sweep 4s cubic-bezier(.6,0,.4,1) infinite}
+.q-watch .ring{stroke-dasharray:151;stroke-dashoffset:151;animation:q-fill 4s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes q-sweep{to{rotate:360deg}}
+@keyframes q-fill{0%{stroke-dashoffset:151}80%,100%{stroke-dashoffset:0}}
+.quote-intro .ticks{gap:10px}
+.quote-intro .ticks li{color:#f3efe7;background:rgb(255 255 255 / .06);border:1px solid rgb(255 255 255 / .12);border-radius:14px;padding:12px 16px;backdrop-filter:blur(6px);transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .4s}
+.quote-intro .ticks li:hover{transform:translateX(6px);background:rgb(255 255 255 / .1)}
+.quote-intro .ticks svg{color:#f58358}
+
+/* the card: floating, glowing, with a slowly rotating gradient border */
+.quote-band .form-card{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--ang),#f58358,#c9d4bf,#f3efe7,#f58358) border-box;animation:q-ang 8s linear infinite,q-float 7s ease-in-out infinite;box-shadow:0 40px 80px -30px rgb(0 0 0 / .55),0 0 70px -20px color-mix(in srgb,#f58358 45%,transparent)}
+@keyframes q-ang{to{--ang:360deg}}
+@keyframes q-float{0%,100%{translate:0 0;rotate:-.6deg}50%{translate:0 -10px;rotate:.6deg}}
+
+/* chips: bounce and a check when chosen */
+.quote-band .chip span{gap:6px}
+.quote-band .chip input:checked+span{background:linear-gradient(135deg,#2f352c,#4a5444);box-shadow:0 8px 18px -10px rgb(47 53 44 / .8);animation:q-pop .45s cubic-bezier(.34,1.56,.64,1)}
+.quote-band .chip input:checked+span::before{content:"✓";color:#f58358;font-weight:700}
+.quote-band .chip:hover span{border-color:#f58358}
+@keyframes q-pop{0%{scale:.86}60%{scale:1.08}100%{scale:1}}
+
+/* progress shimmer, step slide-in, arrow nudge, estimate pop */
+.quote-band .prog i{position:relative;overflow:hidden;height:6px}
+.quote-band .prog i.on{background:linear-gradient(90deg,#f58358,#f7a27f)}
+.quote-band .prog i.on::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgb(255 255 255 / .6),transparent);translate:-100% 0;animation:q-shine 2.2s ease-in-out infinite}
+@keyframes q-shine{to{translate:100% 0}}
+.quote-band .stp:not([hidden]){animation:q-step .6s cubic-bezier(.19,1,.22,1)}
+@keyframes q-step{from{opacity:0;translate:28px 0}to{opacity:1;translate:0 0}}
+.quote-band .btn-act .arr{display:inline-block;animation:q-nudge 1.6s ease-in-out infinite}
+@keyframes q-nudge{0%,100%{translate:0 0}50%{translate:5px 0}}
+.quote-band .estimate{background:linear-gradient(135deg,#fdeadb,var(--mist))}
+.quote-band .stp:not([hidden]) .estimate b{animation:q-pop .7s cubic-bezier(.34,1.56,.64,1) .2s both;color:#c4532a}
+.quote-band .assure span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#f58358;margin-right:6px;vertical-align:middle}
+
+/* confetti on submit */
+.q-confetti{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:5}
+.q-confetti i{position:absolute;left:50%;top:30%;width:9px;height:9px;border-radius:2px;animation:q-burst 1.3s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes q-burst{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.6);opacity:0}}
+
+@media(max-width:700px){.quote-band{border-radius:28px 28px 0 0;margin-top:-28px}.hero:has(+ .quote-band){padding-bottom:calc(clamp(72px,9vw,140px) + 28px)}}
+@media(prefers-reduced-motion:reduce){.quote-band::before,.quote-band::after,.quote-band .form-card,.q-watch .hand,.q-watch .ring,.quote-band .prog i.on::after,.quote-band .btn-act .arr,.quote-band .stp,.quote-band .chip input:checked+span,.quote-band .estimate b,.q-confetti{animation:none!important}.q-watch .ring{stroke-dashoffset:0}}
+.quote-band .form-card:hover,.quote-band .form-card:focus-within{animation-play-state:running,paused}

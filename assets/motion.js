@@ -402,6 +402,24 @@
       requestAnimationFrame(clockFrame);
     }
 
+    /* ---------- quote form: confetti when the enquiry is sent ---------- */
+    const qcard = $('.quote-band .form-card');
+    if (qcard) {
+      new MutationObserver(() => {
+        if (!qcard.querySelector('.done') || qcard.querySelector('.q-confetti')) return;
+        const c = document.createElement('div'); c.className = 'q-confetti'; c.setAttribute('aria-hidden', 'true');
+        const cols = ['#f58358', '#c9d4bf', '#2f352c', '#f7a27f', '#e9e3d9'];
+        for (let i = 0; i < 46; i++) {
+          const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 220;
+          const el = document.createElement('i');
+          el.style.cssText = `background:${cols[i % cols.length]};--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d - 60}px;--r:${Math.random() * 720 - 360}deg;animation-delay:${Math.random() * .12}s;border-radius:${i % 3 ? '2px' : '50%'}`;
+          c.appendChild(el);
+        }
+        qcard.appendChild(c);
+        setTimeout(() => c.remove(), 1800);
+      }).observe(qcard, { childList: true, subtree: true });
+    }
+
     /* ---------- smooth scrolling ---------- */
     if (window.Lenis && fine) {
       const lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.95 });
