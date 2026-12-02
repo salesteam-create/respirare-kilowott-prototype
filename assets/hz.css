@@ -85,3 +85,30 @@ html.motion .hz-bar>:nth-child(2){transition-delay:1.25s}html.motion .hz-bar>:nt
 .hz-l2{white-space:nowrap}
 .hz-fade{height:30%}
 @media(max-width:899px){.hz-l2{white-space:nowrap}}
+
+/* ================= editorial hero: photo right, headline on ivory ================= */
+.hz-scene{background:var(--bg)}
+.hz-bg{left:30%;width:70%;object-position:76% 30%;filter:saturate(.88) sepia(.08) contrast(1.02) brightness(.98)}
+.hz-fg{display:none}
+.hz-wash{background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 31%,color-mix(in srgb,var(--bg) 70%,transparent) 37%,transparent 50%),
+  linear-gradient(180deg,color-mix(in srgb,var(--bg) 35%,transparent),transparent 22%),
+  radial-gradient(60% 70% at 72% 40%,rgb(245 131 88 / .10),transparent 70%)}
+.hz-head{bottom:auto!important;top:clamp(48px,12vh,140px);right:auto;max-width:min(52vw,760px)}
+.hz-kicker{color:var(--sage);text-shadow:none;margin-left:0}
+.hz-title{color:var(--ink);text-shadow:none;font-weight:500;font-size:clamp(46px,5.6vw,96px);line-height:1}
+.hz-title .w1{margin-left:0}
+.hz-title .w2{color:var(--sage)!important;-webkit-text-stroke:0;text-shadow:none!important;opacity:1}
+.hz-title .w3{color:var(--ink)}
+.hz-l2{margin-left:0;white-space:normal}
+.hz-fade{height:24%}
+.hz-head::after{content:"";display:block;width:64px;height:2px;background:#f58358;margin-top:clamp(20px,2.4vw,32px)}
+@media(max-width:899px){
+  .hz-scene{display:flex;flex-direction:column;aspect-ratio:auto;height:auto!important;background:var(--bg)}
+  .hz-head{position:relative;order:-1;inset:auto!important;max-width:none;padding:36px max(5vw,16px) 24px;transform:none!important}
+  .hz-bg{position:relative;left:0;width:100%;height:auto;aspect-ratio:4/3;object-position:62% 30%}
+  .hz-wash{display:none}
+  .hz-fade{height:22%}
+  .hz-title{font-size:clamp(40px,10vw,68px)}
+}
+@media(min-width:900px){.hz-head{max-width:min(34vw,640px)}.hz-title{font-size:clamp(42px,4.6vw,88px)}.hz-bg{left:34%;width:66%}}
+@media(min-width:900px){.hz-wash{background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 35%,color-mix(in srgb,var(--bg) 75%,transparent) 41%,color-mix(in srgb,var(--bg) 25%,transparent) 48%,transparent 56%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 35%,transparent),transparent 22%),radial-gradient(60% 70% at 72% 40%,rgb(245 131 88 / .10),transparent 70%)}}
