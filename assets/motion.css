@@ -382,3 +382,25 @@ html.motion.loaded .hero-stage .hero-photo img{animation:m-kenburns2 24s ease-in
 @media(max-width:1200px){.hero-stage .float.f2{bottom:-20%;right:2%}.hero-card{bottom:-22%}.hero-visual{padding-bottom:clamp(72px,9vw,110px)}}
 @media(max-width:520px){.hero-stage .float.f2{bottom:-27%;right:0;max-width:62%}.hero-card{bottom:-24%}.hero-visual{padding-bottom:86px}}
 @media(min-width:521px) and (max-width:960px){.hero-visual{padding-bottom:120px}}
+
+/* ================= hero background: soft blended light instead of outlined rings ================= */
+.hero{--mx:0;--my:0}
+.hero-bg{border-radius:0!important;width:62%;background:radial-gradient(90% 80% at 68% 42%,color-mix(in srgb,var(--mist) 92%,var(--bg)) 0%,var(--mist) 40%,transparent 78%);
+  -webkit-mask-image:radial-gradient(85% 95% at 70% 45%,#000 35%,transparent 80%);mask-image:radial-gradient(85% 95% at 70% 45%,#000 35%,transparent 80%);
+  transform:translate(calc(var(--mx) * -14px),calc(var(--my) * -10px))}
+.hero-bg svg{display:none}
+.h-orb{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;will-change:transform,translate}
+.h-orb.o1{width:min(46vw,620px);aspect-ratio:1;right:4%;top:-8%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sage) 26%,transparent),transparent);transform:translate(calc(var(--mx) * -34px),calc(var(--my) * -24px))}
+.h-orb.o2{width:min(30vw,420px);aspect-ratio:1;right:30%;bottom:-6%;background:radial-gradient(closest-side,color-mix(in srgb,var(--coral) 22%,transparent),transparent);transform:translate(calc(var(--mx) * 22px),calc(var(--my) * 16px))}
+.h-orb.o3{width:min(22vw,300px);aspect-ratio:1;right:-4%;bottom:6%;background:radial-gradient(closest-side,color-mix(in srgb,#fff 70%,transparent),transparent);transform:translate(calc(var(--mx) * -50px),calc(var(--my) * -36px))}
+html.motion .h-orb{opacity:0;transition:opacity 2.4s ease .3s}
+html.motion.loaded .h-orb{opacity:1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .h-orb.o3{background:radial-gradient(closest-side,rgb(255 255 255 / .06),transparent)}}
+:root[data-theme=dark] .h-orb.o3{background:radial-gradient(closest-side,rgb(255 255 255 / .06),transparent)}
+/* layers inside the composition separate at different scroll speeds */
+.hero-card{transform:translateY(calc(var(--hp) * -70px)) translateZ(calc(60px + var(--sep) * 50px)) rotateZ(-4deg)}
+.hero-stage .float.f2{transform:translateY(calc(var(--hp) * -120px)) translateZ(calc(90px + var(--sep) * 70px))}
+.hero-stage .hero-photo{transform:translate(calc(var(--mx) * 8px),calc(var(--my) * 6px))}
+@media(max-width:960px){.hero-bg{width:auto;-webkit-mask-image:radial-gradient(90% 80% at 50% 55%,#000 40%,transparent 85%);mask-image:radial-gradient(90% 80% at 50% 55%,#000 40%,transparent 85%)}.h-orb.o1{width:80vw;right:-10%;top:30%}.h-orb.o2{width:60vw;right:40%}.h-orb.o3{display:none}}
+@media(max-width:760px){.hero-card{transform:translateY(calc(var(--hp) * -30px)) rotateZ(-4deg)}.hero-stage .float.f2{transform:translateY(calc(var(--hp) * -50px))}}
+@media(prefers-reduced-motion:reduce){.h-orb,.hero-bg,.hero-card,.hero-stage .float.f2,.hero-stage .hero-photo{transform:none!important}.hero-card{rotate:-4deg}}

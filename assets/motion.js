@@ -242,7 +242,8 @@
       const kk = typeof k === 'function' ? k(i) : k;
       el.setAttribute('data-px', ''); drift.push({ el, k: kk, ref: ref(el), cur: 0 });
     });
-    addDrift('.hero-bg', 0.06, el => el.parentElement);
+    addDrift('.hero-bg', 0.05, el => el.parentElement);
+    addDrift('.h-orb.o1', 0.16, el => el.parentElement); addDrift('.h-orb.o2', -0.1, el => el.parentElement); addDrift('.h-orb.o3', 0.26, el => el.parentElement);
     addDrift('.m-glow', 0.06);
     addDrift('.svc.feature img', -0.05); addDrift('.ref.big img', -0.045); addDrift('.team .ph img', -0.045);
     addDrift('.svc.feature .txt', 0.022, el => el.parentElement); addDrift('.ref.big .ref-txt', 0.02, el => el.parentElement);
@@ -275,7 +276,11 @@
 
     // hero stage depth
     const stage = $('.hero-stage');
-    const hs = { rx: 0, ry: 0, trx: 0, try: 0, sep: 0 };
+    const hs = { rx: 0, ry: 0, trx: 0, try: 0, sep: 0, mx: 0, my: 0, tmx: 0, tmy: 0 };
+    if (heroEl && fine) {
+      heroEl.addEventListener('pointermove', e => { const r = heroEl.getBoundingClientRect(); hs.tmx = (e.clientX - r.left) / r.width - 0.5; hs.tmy = (e.clientY - r.top) / r.height - 0.5; });
+      heroEl.addEventListener('pointerleave', () => { hs.tmx = 0; hs.tmy = 0; });
+    }
     if (stage && fine) {
       const vis = stage.parentElement;
       vis.addEventListener('pointermove', e => {
@@ -329,6 +334,8 @@
         if (r.bottom > -100) {
           hp = lerp(hp, clamp(-r.top / (r.height * 0.9), 0, 1), 0.09);
           heroEl.style.setProperty('--hp', hp.toFixed(4));
+          hs.mx = lerp(hs.mx, hs.tmx, 0.05); hs.my = lerp(hs.my, hs.tmy, 0.05);
+          heroEl.style.setProperty('--mx', hs.mx.toFixed(4)); heroEl.style.setProperty('--my', hs.my.toFixed(4));
           if (heroImg) heroImg.style.scale = (1 + hp * 0.06).toFixed(4);
         }
       }
