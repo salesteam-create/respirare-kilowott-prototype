@@ -1,0 +1,87 @@
+/* Hero: the team photo split into two layers, with the headline between them.
+   Background photo -> warm wash -> headline -> the team (masked copy of the photo, same wash) -> soft fade -> bottom bar. */
+.hz{position:relative;background:var(--bg)}
+.hz-pin{position:relative}
+.hz-scene{position:relative;height:calc(100svh - 76px);min-height:560px;max-height:1000px;overflow:hidden;isolation:isolate;background:#d8d3c6}
+.hz-bg,.hz-fg,.hz-wash{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.hz-bg{object-fit:cover;object-position:50% 62%;z-index:1}
+/* the wash darkens the sky and garden so the headline reads; the same gradient is painted on the team layer, so there is no seam */
+.hz{--wash:linear-gradient(180deg,rgb(31 29 26 / .62) 0%,rgb(31 29 26 / .42) 30%,rgb(31 29 26 / .22) 52%,rgb(31 29 26 / .04) 66%,rgb(31 29 26 / 0) 80%),
+  radial-gradient(70% 55% at 75% 10%,rgb(245 131 88 / .28),transparent 70%)}
+.hz-wash{z-index:2;background:var(--wash);pointer-events:none}
+.hz-fg{z-index:4;pointer-events:none;
+  background:var(--wash),url(img/team/team-summer.jpg) 50% 62% / cover no-repeat;
+  -webkit-mask:url(img/team/team-summer-fg.webp) 50% 62% / cover no-repeat;mask:url(img/team/team-summer-fg.webp) 50% 62% / cover no-repeat}
+.hz-fade{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:5;pointer-events:none;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 82%,transparent) 62%,var(--bg))}
+
+/* headline sits between the layers; hz.js places its bottom just above the row of heads */
+.hz-head{position:absolute;z-index:3;left:max(5vw,16px);right:max(5vw,16px);bottom:var(--hz-bottom,46%);will-change:transform,opacity}
+.hz-kicker{display:block;font:italic 500 clamp(17px,1.5vw,22px)/1.3 Newsreader,Georgia,serif;color:#fdeadb;margin:0 0 clamp(8px,1.2vw,16px) 7%;text-shadow:0 1px 18px rgb(0 0 0 / .35)}
+.hz-title{font-size:clamp(52px,7.2vw,124px);line-height:.95;letter-spacing:-.035em;color:#f7f4ef;text-shadow:0 2px 40px rgb(0 0 0 / .28)}
+.hz-title .w{display:inline-block}
+.hz-title .w1{margin-left:7%}
+.hz-l2{display:block;margin-left:20%;white-space:nowrap}
+.hz-title .w2{color:rgb(247 244 239 / .42);-webkit-text-stroke:1px rgb(247 244 239 / .55);text-shadow:none}
+/* letters that scatter on scroll (decorative copy, built by hz.js) */
+.hz-scatter{position:absolute;inset:0;pointer-events:none}
+.hz-scatter i{position:absolute;font-style:normal;white-space:pre;will-change:transform,opacity}
+
+/* bottom bar over the soft fade */
+.hz-bar{position:absolute;z-index:6;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:clamp(20px,3vw,48px);
+  padding:0 max(5vw,16px) clamp(22px,3vh,36px)}
+.hz-lead{font-size:clamp(14.5px,1.05vw,16px);color:var(--soft);max-width:42ch;line-height:1.6}
+.hz-tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:clamp(128px,10.5vw,158px);aspect-ratio:1;padding:18px;border-radius:22px;background:#f58358;color:#20120a;text-decoration:none;
+  font:600 16px/1.25 Montserrat,sans-serif;box-shadow:0 24px 50px -22px rgb(245 131 88 / .9);transition:transform .6s cubic-bezier(.34,1.56,.64,1),box-shadow .5s,background .3s}
+.hz-tile .arr{align-self:flex-end;font-size:24px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.hz-tile:hover{transform:translateY(-6px) rotate(-2deg);background:#f7926c;box-shadow:0 30px 60px -22px rgb(245 131 88 / 1)}
+.hz-tile:hover .arr{transform:translate(4px,-4px) rotate(-45deg)}
+.hz-tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hz-side{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.hz-people{display:flex;align-items:center;gap:12px;font-size:13.5px;line-height:1.35;color:var(--soft)}
+.hz-people b{display:block;color:var(--ink);font-size:15px}
+.hz .btn-ghost{background:color-mix(in srgb,var(--bg) 70%,transparent)}
+
+/* entrance: the camera settles, the headline rises from behind the team */
+html.motion:not(.loaded) .hz-bg,html.motion:not(.loaded) .hz-fg,html.motion:not(.loaded) .hz-wash{transform:scale(1.22) translateY(9%)}
+html.motion .hz-bg,html.motion .hz-fg,html.motion .hz-wash{transition:transform 2.6s cubic-bezier(.19,1,.22,1)}
+html.motion:not(.loaded) .hz-title .w{transform:translateY(70%);opacity:0;filter:blur(12px)}
+html.motion .hz-title .w{transition:transform 1.6s cubic-bezier(.19,1,.22,1),opacity 1.2s ease,filter 1.4s ease}
+html.motion .hz-title .w1{transition-delay:.55s}html.motion .hz-title .w2{transition-delay:.75s}html.motion .hz-title .w3{transition-delay:.9s}
+html.motion:not(.loaded) .hz-kicker,html.motion:not(.loaded) .hz-bar>*{opacity:0;translate:0 24px}
+html.motion .hz-kicker,html.motion .hz-bar>*{transition:opacity 1s ease 1.1s,translate 1.2s cubic-bezier(.19,1,.22,1) 1.1s}
+html.motion .hz-bar>:nth-child(2){transition-delay:1.25s}html.motion .hz-bar>:nth-child(3){transition-delay:1.4s}
+
+/* desktop: pinned while the headline scatters and the camera pushes in */
+@media(min-width:900px){
+  html.motion .hz{height:calc(150vh)}
+  html.motion .hz-pin{position:sticky;top:76px}
+}
+/* tablet and phone: the photo as a band, the bar below it */
+@media(max-width:899px){
+  .hz-scene{height:auto;aspect-ratio:4/3.4;min-height:0}
+  .hz-title{font-size:clamp(40px,10.5vw,76px)}
+  .hz-title .w1{margin-left:0}
+  .hz-l2{margin-left:8%;white-space:normal}
+  .hz-kicker{margin-left:0;font-size:15.5px}
+  .hz-fade{height:16%}
+  .hz-bar{position:relative;grid-template-columns:minmax(0,1fr) auto;padding-top:22px;padding-bottom:40px}
+  .hz-lead{grid-column:1 / -1}
+  .hz-side{justify-self:start;align-items:flex-start}
+}
+@media(max-width:520px){
+  .hz-scene{aspect-ratio:1/1.08}
+  .hz-bar{grid-template-columns:minmax(0,1fr)}
+  .hz-tile{width:100%;aspect-ratio:auto;flex-direction:row;align-items:center;min-height:64px;border-radius:18px}
+  .hz-tile .arr{align-self:center}
+  .hz-l2{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.hz-bg,.hz-fg,.hz-wash,.hz-title .w,.hz-kicker,.hz-bar>*{transition:none!important;transform:none!important;opacity:1!important;filter:none!important;translate:none!important}}
+/* tuning */
+.hz-bg,.hz-fg{filter:saturate(1.08) sepia(.14) contrast(1.03)}
+.hz-title .w2{color:rgb(247 244 239 / .66);-webkit-text-stroke:1.2px rgb(247 244 239 / .8);text-shadow:0 2px 30px rgb(0 0 0 / .25)}
+.hz-fade{height:20%}
+.hz-bar{padding-bottom:clamp(16px,2.4vh,28px)}
+.hz-lead{color:var(--ink);opacity:.82}
+.hz-l2{white-space:nowrap}
+.hz-fade{height:30%}
+@media(max-width:899px){.hz-l2{white-space:nowrap}}
