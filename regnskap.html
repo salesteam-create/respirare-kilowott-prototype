@@ -12,14 +12,14 @@
 <style>
 .variants{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
 .variants a{font-size:13px;font-weight:600;text-decoration:none;padding:3px 10px;border-radius:999px;border:1px solid currentColor;opacity:.7}
-.variants a[aria-pressed=true]{opacity:1;background:#6a3a1e;color:#fff4ec;border-color:#6a3a1e}
+.variants a[aria-pressed=true]{opacity:1;background:#1f1d1a;color:#f7f4ef;border-color:#1f1d1a}
 .lp-hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:start}
 .lp-hero h1{max-width:16ch;font-size:clamp(36px,4.6vw,58px)}
 .rating{display:flex;gap:14px;align-items:center;margin-top:30px;font-size:14.5px;color:var(--soft)}
 .rating b{color:var(--ink)}
 .ben{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .ben div{padding:28px;border-radius:var(--r);background:var(--mist-2);border:1px solid var(--line)}
-.ben b{font:500 40px/1 Newsreader,Georgia,serif;display:block;margin-bottom:10px;color:var(--act-hover)}
+.ben b{font:500 40px/1 Newsreader,Georgia,serif;display:block;margin-bottom:10px;color:var(--sage)}
 .ben h3{margin-bottom:8px}
 .ben p{color:var(--soft)}
 .incl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
@@ -46,7 +46,8 @@
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Respirare, til forsiden"><img class="logo-l" src="assets/logo.svg" alt="Respirare" width="158" height="44"><img class="logo-d" src="assets/logo-light.svg" alt="" aria-hidden="true" width="158" height="44">
     </a>
-    <a class="tel" href="tel:+4738000000" style="margin-left:auto">Ring 38 00 00 00</a>
+    <div class="lang" style="margin-left:auto" role="group" aria-label="Språk / Language"><button type="button" data-lang="no" aria-pressed="true">NO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    <a class="tel" href="tel:+4738000000">Ring 38 00 00 00</a>
     <a class="btn btn-act" href="#skjema">Få fastpristilbud</a>
   </div>
 </header>
@@ -189,5 +190,6 @@
 
 <div class="mcta"><a class="btn btn-ghost" href="tel:+4738000000">Ring oss</a><a class="btn btn-act" href="#skjema">Få tilbud</a></div>
 <script src="assets/main.js"></script>
+<script src="assets/i18n.js"></script>
 </body>
 </html>

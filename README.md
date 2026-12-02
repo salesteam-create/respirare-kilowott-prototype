@@ -4,6 +4,8 @@ A lead-generation focused redesign prototype for Respirare. Static HTML/CSS/JS w
 
 - `index.html` is the homepage, for organic and brand traffic.
 - `regnskap.html` is the accounting landing page for Google Ads and LinkedIn. Its headline changes with the URL hash: `#kristiansand`, `#stavanger` or `#linkedin`.
+- Both pages have a NO/EN language switch in the header (English text lives in `assets/i18n.js`; the choice is remembered per visitor).
+- Palette: ivory, stone, deep sage and espresso, with the logo coral as a small accent.
 
 ## What we learned about Respirare
 

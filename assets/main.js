@@ -84,6 +84,7 @@
       done.innerHTML = '<div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h3></h3><p>Du får en bekreftelse på e-post, og en autorisert regnskapsfører tar kontakt innen én arbeidsdag.</p><p style="font-size:13px">Prototype: ingenting er sendt. I ferdig løsning går skjemaet rett inn i CRM med kilde (Google Ads, organisk, LinkedIn).</p>';
       done.querySelector('h3').textContent = name ? `Takk, ${name}!` : 'Takk for henvendelsen!';
       f.replaceWith(done);
+      window.respirareI18n?.apply(done);
       box && box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     $$('input,select', f).forEach(el => el.addEventListener('input', () => { el.style.borderColor = ''; $$('.err', f).forEach(e => e.classList.remove('show')); }));
@@ -100,20 +101,21 @@
       const W = hub.clientWidth, H = hub.clientHeight, cx = W / 2, cy = H / 2;
       const nr = Math.max(44, Math.min(W, H) * 0.115), R = Math.min(W, H) / 2 - nr - 4;
       const small = W < 420;
-      let s = `<circle class="breath" cx="${cx}" cy="${cy}" r="${R * 0.62}" fill="none" stroke="#ffb48c" stroke-opacity=".35" stroke-width="1.5"/>`;
+      let s = `<circle class="breath" cx="${cx}" cy="${cy}" r="${R * 0.62}" fill="none" stroke="#c9d4bf" stroke-opacity=".35" stroke-width="1.5"/>`;
       s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgb(255 255 255 / .14)" stroke-dasharray="3 6"/>`;
       const pts = items.map((it, k) => { const a = -Math.PI / 2 + k * Math.PI * 2 / items.length; return [cx + R * Math.cos(a), cy + R * Math.sin(a), it]; });
       pts.forEach(([x, y]) => s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgb(255 255 255 / .22)" stroke-width="1.5"/>`);
       pts.forEach(([x, y, [t, sub]]) => {
-        s += `<circle cx="${x}" cy="${y}" r="${nr}" fill="#134652" stroke="rgb(255 255 255 / .2)"/>`;
-        s += `<text x="${x}" y="${y + (small ? 5 : -2)}" text-anchor="middle" fill="#eef6f4" style="font-size:${small ? 12.5 : 14.5}px">${t}</text>`;
-        if (!small) s += `<text x="${x}" y="${y + 17}" text-anchor="middle" fill="#a9c9c1" style="font-weight:400;font-size:12px">${sub}</text>`;
+        s += `<circle cx="${x}" cy="${y}" r="${nr}" fill="#3d4538" stroke="rgb(255 255 255 / .2)"/>`;
+        s += `<text x="${x}" y="${y + (small ? 5 : -2)}" text-anchor="middle" fill="#f3efe7" style="font-size:${small ? 12.5 : 14.5}px">${t}</text>`;
+        if (!small) s += `<text x="${x}" y="${y + 17}" text-anchor="middle" fill="#d3ccbf" style="font-weight:400;font-size:12px">${sub}</text>`;
       });
       const cr = nr * 1.25;
       s += `<circle cx="${cx}" cy="${cy}" r="${cr}" fill="#f58358"/>`;
       s += `<text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="#20120a" style="font-size:${small ? 13 : 16}px;font-weight:700">Din bedrift</text>`;
       s += `<text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#3a1d0c" style="font-size:${small ? 11.5 : 13}px;font-weight:500">én kontaktperson</text>`;
       hub.querySelector('svg').innerHTML = s;
+      window.respirareI18n?.apply(hub);
     };
     const hubRO = new ResizeObserver(draw); hubRO.observe(hub);
   }
@@ -132,6 +134,6 @@
       const h = $('[data-headline]'); if (h) h.textContent = v.h;
       $$('[data-variant]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('href') === '#' + (location.hash.slice(1) || 'kristiansand')));
     };
-    addEventListener('hashchange', apply); apply();
+    addEventListener('hashchange', () => { apply(); window.respirareI18n?.apply(document.body); }); apply();
   }
 }
