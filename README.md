@@ -9,12 +9,12 @@ A lead-generation focused redesign prototype for Respirare. Static HTML/CSS/JS w
 
 ## What we learned about Respirare
 
-- Respirare Accounting AS was registered in 2021. It is based at Tangen 76 in Kristiansand, with a second accounting company in Stavanger. Public directories list about 8 to 9 employees.
+- Respirare Accounting AS was registered in 2021. The group now has 40+ advisers across 10+ companies, with offices in Kristiansand (Tangen 76), Sandnes and Mandal, and accounting companies for Kristiansand and Stavanger.
 - It is part of a wider group that also includes Respirare Consulting, Respirare Dynamics Consulting (Microsoft Dynamics 365 and Business Central), CFO Partner, HR-HMS Partner and Respirare Growth (digital marketing).
 - The current site lists a wide range of services (accounting, payroll, HR, HMS, CFO, ERP, digitalisation, websites and marketing) as roughly equal items. Accounting, the core lead driver, is not prioritised.
 - It works in Tripletex, PowerOffice Go, 24SevenOffice and Business Central, and markets fixed pricing ("fastpris").
 
-Note: respirare.no was blocked from this build environment, so this research comes from search results and Norwegian business directories, not a full crawl of the live site.
+Note: the first round of research used search results and business directories. Later rounds read respirare.no directly.
 
 ## Why a customer would choose Respirare
 
@@ -32,8 +32,6 @@ Most small accounting firms in Kristiansand and Stavanger sell the same thing: b
 ## Content to replace before launch
 
 - **Prices:** quote form estimates and package prices are illustrative.
-- **Testimonials:** marked "Eksempel". Replace with real quotes and the Google rating.
-- **Contact details:** phone, email, Stavanger address and org number are placeholders.
-- **Photos:** Unsplash stock images. Replace with real team photography.
-- **Authorisation claim:** confirm the "Godkjent av Finanstilsynet" wording and the company facts.
+- **Real content now used (from respirare.no):** team and office photos, staff portraits, published client quotes (Varme & Bad, Øyelegene, SIF Håndball, Monkey Studio), client logos, Microsoft Partner badge, group phone, email and office addresses. Confirm the client is happy for these to appear in the redesign.
+- **Group facts:** 40+ advisers, 10+ companies and 50+ systems are taken from their current site.
 - **Forms:** connect to the CRM (for example HubSpot) and keep UTM source for Ads, organic and LinkedIn attribution.
