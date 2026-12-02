@@ -633,3 +633,17 @@ html.motion .vs:not(.play) .vs-us li .vs-ico{scale:0}
 .svc.feature video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;min-height:320px;background:#2f352c}
 .svc.feature .m-imgwrap video{position:absolute;inset:0;min-height:0}
 .svc.feature video{object-position:50% 28%}
+
+/* accounting panel: the video melts into the card instead of sitting in a frame */
+.svc.feature:has(.m-imgwrap){margin-top:0;overflow:hidden}
+.svc.feature .m-imgwrap{margin:0;border-radius:0;box-shadow:none;min-height:460px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%),linear-gradient(180deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 38%),linear-gradient(180deg,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+.svc.feature video{object-position:50% 40%;filter:saturate(.95)}
+.svc.feature .m-imgwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(47 53 44 / .55),transparent 55%);mix-blend-mode:multiply;pointer-events:none}
+.svc.feature .txt{position:relative;z-index:1}
+@media(min-width:981px){.svc.feature .m-imgwrap{margin-left:-14%}}
+@media(max-width:980px){.svc.feature .m-imgwrap{margin:0;min-height:300px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 90%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+  .svc.feature .m-imgwrap::after{background:linear-gradient(180deg,rgb(47 53 44 / .6),transparent 45%)}}
+.svc.feature video{object-position:50% 22%}
