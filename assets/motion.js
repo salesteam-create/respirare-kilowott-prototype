@@ -160,7 +160,7 @@
     group('.g-list', '.g-row', 'right', 0.07);
     // why, compare, steps, plans
     group('.why', ':scope > div', 'up', 0.1);
-    group('.cmp tbody', 'tr', 'left', 0.06);
+    tag('.vs-us', 'left', 0, 0.05); tag('.vs-diy', 'right', 0, 0.2); tag('.vs-mid', 'pop', 0, 0.45);
     group('.steps', '.step', 'up', 0.14);
     group('.plans', '.plan', 'up', 0.12);
     // about
@@ -418,6 +418,13 @@
         qcard.appendChild(c);
         setTimeout(() => c.remove(), 1800);
       }).observe(qcard, { childList: true, subtree: true });
+    }
+
+    /* ---------- versus match-up plays once when it scrolls into view ---------- */
+    const vsEl = $('.vs');
+    if (vsEl) {
+      const vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { vsEl.classList.add('play'); vio.disconnect(); } }), { threshold: 0.3 });
+      vio.observe(vsEl);
     }
 
     /* ---------- smooth scrolling ---------- */
