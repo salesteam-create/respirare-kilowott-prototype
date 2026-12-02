@@ -1,7 +1,7 @@
 /* VOICE   work: calm, premium, trustworthy; every section ends in a next step
    IDEA    "respirare" = to breathe. The site lets a business owner breathe out: one partner, fixed price, one contact
    PICTURE the hero is the working enquiry form over a real advisory photo; below, a hub diagram "one partner instead of four"
-   COLOUR  white ground, deep fjord #0c3540 in full-width fields, mist #e7f0ee support, apricot #f2793d for every action
+   COLOUR  white ground, deep fjord #0c3540 in full-width fields, mist #e7f0ee support, brand coral #f58358 (from the logo) for every action
    TYPE    Newsreader 500 for display, Inter for text and UI
    LAYOUT  laptop: headline + proof left, photo with form card right; phone: headline, form, proof */
 
@@ -15,8 +15,8 @@
   --mist:light-dark(#e7f0ee,#12313a);
   --mist-2:light-dark(#f4f8f7,#0e262d);
   --line:light-dark(#d5e2df,#24464f);
-  --act:#f2793d;
-  --act-hover:#e0652a;
+  --act:#f58358;
+  --act-hover:#e86d43;
   --act-ink:#20120a;
   --good:light-dark(#1d7a5a,#5fd1a7);
   --card:light-dark(#ffffff,#10272e);
@@ -291,3 +291,14 @@ footer .base{border-top:1px solid rgb(255 255 255 / .12);margin-top:48px;padding
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.breath{animation:none!important}}
 .breath{transform-origin:center;transform-box:fill-box;animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(.94);opacity:.55}50%{transform:scale(1.04);opacity:1}}
+
+/* real Respirare logo: grey wordmark on light, white wordmark in dark mode */
+.logo img{height:44px;width:auto}
+.logo-d{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo-l{display:none}:root:not([data-theme=light]) .logo-d{display:block}}
+:root[data-theme=dark] .logo-l{display:none}
+:root[data-theme=dark] .logo-d{display:block}
+footer .logo img{height:48px}
+@media(max-width:640px){.logo img{height:38px}}
+/* brand coral is too light for small text on white; use a deeper shade for labels only */
+.kicker,.step .when,.cmp thead th.us{color:light-dark(#c4532a,#ffb08f)}

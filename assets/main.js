@@ -110,7 +110,7 @@
         if (!small) s += `<text x="${x}" y="${y + 17}" text-anchor="middle" fill="#a9c9c1" style="font-weight:400;font-size:12px">${sub}</text>`;
       });
       const cr = nr * 1.25;
-      s += `<circle cx="${cx}" cy="${cy}" r="${cr}" fill="#f2793d"/>`;
+      s += `<circle cx="${cx}" cy="${cy}" r="${cr}" fill="#f58358"/>`;
       s += `<text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="#20120a" style="font-size:${small ? 13 : 16}px;font-weight:700">Din bedrift</text>`;
       s += `<text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#3a1d0c" style="font-size:${small ? 11.5 : 13}px;font-weight:500">én kontaktperson</text>`;
       hub.querySelector('svg').innerHTML = s;
