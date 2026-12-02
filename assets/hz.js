@@ -10,7 +10,7 @@
     const scene = hz.querySelector('.hz-scene'), head = hz.querySelector('.hz-head'), title = hz.querySelector('.hz-title');
     const layers = [...hz.querySelectorAll('.hz-bg, .hz-fg, .hz-wash')];
     const bar = hz.querySelector('.hz-bar'), bgImg = hz.querySelector('.hz-bg');
-    const IW = 1400, IH = 934, POSY = 0.62, HEADS = 512;   // photo size, vertical crop position, y of the head row in the photo
+    const IW = 1400, IH = 934, POSY = 0.62, HEADS = 432;   // photo size, vertical crop position, y of the head row in the photo
 
     // keep the headline's baseline just above the heads, whatever the screen shape
     const fit = () => {

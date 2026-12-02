@@ -62,7 +62,7 @@
       const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'm-pause'; pb.setAttribute('aria-pressed', 'false'); pb.setAttribute('aria-label', 'Pause animasjon');
       pb.innerHTML = '<span aria-hidden="true">❚❚</span>';
       pb.addEventListener('click', () => { const on = box.classList.toggle('paused'); pb.setAttribute('aria-pressed', on); pb.setAttribute('aria-label', on ? 'Spill av animasjon' : 'Pause animasjon'); pb.firstChild.textContent = on ? '▶' : '❚❚'; window.respirareI18n?.apply(pb.parentElement); });
-      (lbl || box).after(pb);
+      /* pause button removed on request; the ribbon still pauses on hover */
     });
 
     // accounting panel: let the photo break out above the card
@@ -171,7 +171,6 @@
     // about
     group('.team > div:first-child', ':scope > *:not(h2)', 'up', 0.08);
     group('.figs', ':scope > div', 'up', 0.1);
-    group('.mosaic', ':scope > *', 'pop', 0.035);
     // proof, logos
     group('.proof .wrap', ':scope > *', 'fade', 0.1);
     tag('.logos', 'fade', 0, 0.1);
