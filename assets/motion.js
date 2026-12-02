@@ -166,10 +166,16 @@
     addDrift('.hero-stage .hero-photo img', -0.035);
     addDrift('.m-glow', 0.06);
     addDrift('.svc.feature img', -0.05); addDrift('.ref.big img', -0.045); addDrift('.team .ph img', -0.045);
+    addDrift('.svc.feature .txt', 0.022, el => el.parentElement); addDrift('.ref.big .ref-txt', 0.02, el => el.parentElement);
     addDrift('.grow-ph', 0.025); addDrift('.incl img', -0.03);
     addDrift('#hub', 0.03);
     addDrift('.cine-bg', -0.1, el => el.parentElement);
-    $$('.svc.feature img, .ref.big img, .team .ph img').forEach(el => el.style.scale = '1.1');
+    // selected images zoom gently while they cross the screen: [selector, scale entering, scale leaving]
+    const zooms = [['.svc.feature img', 1.18, 1.04], ['.ref.big img', 1.06, 1.16]]
+      .flatMap(([sel, a, b]) => $$(sel).map(el => ({ el, a, b, cur: a, ref: el.parentElement })));
+    zooms.forEach(z => z.el.style.scale = z.a);
+    const heroEl = $('.hero'), heroImg = $('.hero-stage .hero-photo img');
+    let hp = 0;
 
     // tilting panels: scroll tilt (flat when centred) plus pointer tilt
     const tilts = [];
@@ -201,7 +207,7 @@
       vis.addEventListener('pointerleave', () => { hs.trx = 0; hs.try = 0; });
     }
 
-    const curtains = $$('.dark');
+    const curtains = $$('.dark, .cine');
     const frame = () => {
       const vh = innerHeight, small = innerWidth < 760;
       // read phase
@@ -232,6 +238,21 @@
         const ang = Math.hypot(t.rx, t.ry);
         t.el.style.rotate = ang < 0.02 ? 'none' : `${(t.rx / ang).toFixed(4)} ${(t.ry / ang).toFixed(4)} 0 ${ang.toFixed(3)}deg`;
       });
+      zooms.forEach(z => {
+        const r = z.ref.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const prog = clamp((vh - r.top) / (vh + r.height), 0, 1);
+        z.cur = lerp(z.cur, z.a + (z.b - z.a) * prog, 0.08);
+        z.el.style.scale = z.cur.toFixed(4);
+      });
+      if (heroEl) {
+        const r = heroEl.getBoundingClientRect();
+        if (r.bottom > -100) {
+          hp = lerp(hp, clamp(-r.top / (r.height * 0.9), 0, 1), 0.09);
+          heroEl.style.setProperty('--hp', hp.toFixed(4));
+          if (heroImg) heroImg.style.scale = (1 + hp * 0.12).toFixed(4);
+        }
+      }
       if (stage && heroH) {
         hs.rx = lerp(hs.rx, hs.trx, 0.07); hs.ry = lerp(hs.ry, hs.try, 0.07);
         hs.sep = lerp(hs.sep, clamp(-heroH.top / (heroH.height * 1.1), 0, 1), 0.09);
@@ -297,7 +318,7 @@
 
     /* ---------- smooth scrolling ---------- */
     if (window.Lenis && fine) {
-      const lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1 });
+      const lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.95 });
       lenis.on('scroll', onScroll);
       const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
       requestAnimationFrame(raf);

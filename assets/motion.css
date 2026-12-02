@@ -241,3 +241,14 @@ html.motion #hub:not(.in) svg>*{opacity:0;transform:scale(.6)}
 #hub .hub-node.lit{scale:1.07}
 #hub .hub-node.lit circle{fill:#4a5444;stroke:#f58358}
 #hub .hub-node{transform-box:fill-box;transform-origin:center}
+
+/* ================= cinematic parallax for the first screen ================= */
+/* --hp runs 0 -> 1 while the hero scrolls away (set by motion.js; stays 0 without motion) */
+.hero{--hp:0}
+.hero .wrap>div:first-child{translate:0 calc(var(--hp) * -90px);opacity:calc(1 - var(--hp) * .75);will-change:translate,opacity}
+.hero-visual{translate:0 calc(var(--hp) * 46px);will-change:translate}
+@media(max-width:760px){.hero .wrap>div:first-child{translate:0 calc(var(--hp) * -40px);opacity:1}.hero-visual{translate:0 calc(var(--hp) * 20px)}}
+.cine{will-change:clip-path}
+
+/* reduced motion: final word, after every animation rule */
+@media(prefers-reduced-motion:reduce){#hub .hub-node,#hub .hub-core,.hero .float,.m-rings g{animation:none!important}.hero .wrap>div:first-child,.hero-visual{translate:none!important;opacity:1!important}}
