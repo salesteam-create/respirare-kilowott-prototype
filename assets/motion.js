@@ -13,15 +13,10 @@
   /* ---------- decorative layers (visual only, aria-hidden) ---------- */
   const hero = $('.hero');
   if (hero) {
-    const ns = 'http://www.w3.org/2000/svg';
-    const rings = document.createElementNS(ns, 'svg');
-    rings.setAttribute('viewBox', '0 0 200 200'); rings.setAttribute('class', 'm-rings'); rings.setAttribute('aria-hidden', 'true');
-    rings.innerHTML = '<g><circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="78"/><circle class="r-coral" cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="42"/></g>';
-    hero.prepend(rings);
     const glow = document.createElement('div'); glow.className = 'm-glow'; glow.setAttribute('aria-hidden', 'true'); hero.prepend(glow);
     const vis = $('.hero-stage', hero) || $('.hero-visual', hero);
     if (vis) {
-      ['m-dot', 'm-frame', 'm-back'].forEach(c => { const d = document.createElement('div'); d.className = c; d.setAttribute('aria-hidden', 'true'); vis.prepend(d); });
+      ['m-back'].forEach(c => { const d = document.createElement('div'); d.className = c; d.setAttribute('aria-hidden', 'true'); vis.prepend(d); });
     }
   }
 
@@ -66,7 +61,9 @@
       });
     });
     // headings and intro text
-    tag('.sec-head h2, .dark h2, .grow-intro h2, .faq h2, .team h2, .incl h2, .lp-hero h1', 'mask');
+    tag('.sec-head h2, .dark h2, .grow-intro h2, .faq h2, .team h2, .incl h2, .lp-hero h1, .quote-intro h2', 'mask');
+    group('.quote-intro', ':scope > *:not(h2)', 'up', 0.1);
+    tag('.quote-band .form-card', 'up', 0, 0.15);
     group('.sec-head', '.lead', 'up', 0);
     $$('.sec-head .lead').forEach(el => el.style.setProperty('--d', '.15s'));
     // landing page hero
@@ -163,20 +160,12 @@
       const kk = typeof k === 'function' ? k(i) : k;
       el.setAttribute('data-px', ''); drift.push({ el, k: kk, ref: ref(el), cur: 0 });
     });
-    addDrift('.hero-stage .hero-photo img', -0.05);
-    addDrift('.m-rings', 0.14, el => el.parentElement); addDrift('.m-glow', 0.1);
-    addDrift('.svc.feature img', -0.07); addDrift('.ref.big img', -0.06); addDrift('.team .ph img', -0.06);
-    addDrift('.grow-ph', 0.035); addDrift('.incl img', -0.04);
-    // cards float at slightly different speeds so rows feel alive
-    addDrift('.plan', i => [0.03, -0.02, 0.04][i % 3]);
-    addDrift('.ref:not(.big)', i => [-0.035, 0.025, -0.045][i % 3]);
-    addDrift('.step', i => [0.02, -0.015, 0.03][i % 3]);
-    addDrift('.why > div', i => (i % 2 ? -0.012 : 0.018));
-    addDrift('.ccard', i => (i % 2 ? 0.03 : -0.02));
-    addDrift('.mosaic img', i => 0.03 * Math.sin(i * 0.9));
-    addDrift('.ben > div', i => [0.02, -0.02, 0.03][i % 3]);
-    addDrift('#hub', 0.05);
-    $$('.svc.feature img, .ref.big img, .team .ph img').forEach(el => el.style.scale = '1.14');
+    addDrift('.hero-stage .hero-photo img', -0.035);
+    addDrift('.m-glow', 0.06);
+    addDrift('.svc.feature img', -0.05); addDrift('.ref.big img', -0.045); addDrift('.team .ph img', -0.045);
+    addDrift('.grow-ph', 0.025); addDrift('.incl img', -0.03);
+    addDrift('#hub', 0.03);
+    $$('.svc.feature img, .ref.big img, .team .ph img').forEach(el => el.style.scale = '1.1');
 
     // tilting panels: scroll tilt (flat when centred) plus pointer tilt
     const tilts = [];
@@ -188,14 +177,12 @@
         el.addEventListener('pointerleave', () => { t.hx = 0; t.hy = 0; });
       }
     });
-    addTilt('.svc.feature', 7, 0, 4);
-    addTilt('.ref.big', 6, 0, 4);
-    addTilt('.ref:not(.big)', 5, 0, 7);
-    addTilt('.team .ph', 3, -8, 6);
-    addTilt('.grow-ph', 3, 8, 6);
-    addTilt('#hub', 14, 0, 0);
-    addTilt('.incl img', 3, -6, 6);
-    addTilt('.plan', 4, 0, 6);
+    addTilt('.svc.feature', 3, 0, 0);
+    addTilt('.ref.big', 3, 0, 0);
+    addTilt('.team .ph', 2, -4, 3);
+    addTilt('.grow-ph', 2, 4, 3);
+    addTilt('#hub', 8, 0, 0);
+    addTilt('.incl img', 2, -3, 3);
 
     // hero stage depth
     const stage = $('.hero-stage');
@@ -204,8 +191,8 @@
       const vis = stage.parentElement;
       vis.addEventListener('pointermove', e => {
         const r = vis.getBoundingClientRect();
-        hs.try = ((e.clientX - r.left) / r.width - 0.5) * 12;
-        hs.trx = -((e.clientY - r.top) / r.height - 0.5) * 8;
+        hs.try = ((e.clientX - r.left) / r.width - 0.5) * 6;
+        hs.trx = -((e.clientY - r.top) / r.height - 0.5) * 4;
       });
       vis.addEventListener('pointerleave', () => { hs.trx = 0; hs.try = 0; });
     }
