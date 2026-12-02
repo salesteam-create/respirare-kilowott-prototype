@@ -276,6 +276,8 @@
     "Du får en bekreftelse på e-post, og en autorisert regnskapsfører tar kontakt med deg.": "You will receive an email confirmation, and an authorised accountant will get in touch with you.",
     "Bokføring, lønn, MVA og årsoppgjør til en fast månedspris. Du får én regnskapsfører som kjenner bedriften din og følger deg opp gjennom året.": "Bookkeeping, payroll, VAT and year-end accounts for a fixed monthly price. You get one accountant who knows your business and follows up with you all year.",
     "Autorisert regnskapsfører med fast månedspris og fast kontaktperson. Få et uforpliktende fastpristilbud.": "Authorised accountant with a fixed monthly price and a dedicated contact. Get a no-obligation fixed-price quote.",
+    "Samarbeid på regnskapskontoret hos Respirare Accounting": "Colleagues working together at the Respirare Accounting office",
+    "To kolleger i Respirare ser på løsningen sammen ved PC-en": "Two Respirare colleagues reviewing a solution together at the computer",
     /* dynamic: hub diagram and form confirmation */
     "Løpende bokføring": "Ongoing bookkeeping", "Lønn og A-melding": "Payroll and A-melding", "Skatt og årsregnskap": "Tax and annual accounts",
     "Rådgivning og styring": "Advice and control", "Personal og arbeidsmiljø": "People and workplace", "Business Central m.fl.": "Business Central etc.",
