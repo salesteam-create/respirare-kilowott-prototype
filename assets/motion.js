@@ -58,6 +58,11 @@
       const g2 = g1.cloneNode(true); g2.setAttribute('aria-hidden', 'true'); $$('img', g2).forEach(i => i.alt = '');
       const track = document.createElement('div'); track.className = 'm-track'; track.append(g1, g2);
       box.appendChild(track); box.classList.add('m-marquee');
+      const lbl = box.parentElement.querySelector(':scope > span');
+      const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'm-pause'; pb.setAttribute('aria-pressed', 'false'); pb.setAttribute('aria-label', 'Pause animasjon');
+      pb.innerHTML = '<span aria-hidden="true">❚❚</span>';
+      pb.addEventListener('click', () => { const on = box.classList.toggle('paused'); pb.setAttribute('aria-pressed', on); pb.setAttribute('aria-label', on ? 'Spill av animasjon' : 'Pause animasjon'); pb.firstChild.textContent = on ? '▶' : '❚❚'; window.respirareI18n?.apply(pb.parentElement); });
+      (lbl || box).after(pb);
     });
 
     // accounting panel: let the photo break out above the card
@@ -76,8 +81,8 @@
       return { st, fill: line.firstChild, steps: $$('.step', st), cur: 0 };
     });
 
-    // "room to grow": the contact person's portrait follows the cursor over a row
-    if (fine) {
+    // decorative cursor extras (portrait peek, magnetic buttons) are switched off to keep motion focused
+    if (false) {
       const peek = document.createElement('div'); peek.className = 'm-peek'; peek.setAttribute('aria-hidden', 'true'); peek.innerHTML = '<img alt="">';
       document.body.appendChild(peek);
       const pimg = peek.firstChild; const pk = { x: 0, y: 0, tx: 0, ty: 0, on: false };

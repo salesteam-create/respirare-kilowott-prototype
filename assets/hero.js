@@ -34,11 +34,20 @@
       capEl.textContent = caps[cur];
       window.respirareI18n?.apply(capEl);
     };
-    const play = () => { if (reduce) return; clearInterval(timer); timer = setInterval(() => go(cur + 1), 6500); };
+    let paused = false;
+    const play = () => { if (reduce || paused) return; clearInterval(timer); timer = setInterval(() => go(cur + 1), 6500); };
+    const pbtn = hx.querySelector('.hx-pause');
+    if (pbtn) pbtn.addEventListener('click', () => {
+      paused = !paused; hx.classList.toggle('is-paused', paused);
+      pbtn.setAttribute('aria-pressed', paused); pbtn.setAttribute('aria-label', paused ? 'Spill av animasjon' : 'Pause animasjon');
+      pbtn.firstChild.textContent = paused ? '▶' : '❚❚';
+      window.respirareI18n?.apply(pbtn.parentElement);
+      if (paused) clearInterval(timer); else play();
+    });
     hx.querySelector('.hx-next').addEventListener('click', () => { go(cur + 1); play(); });
     hx.querySelector('.hx-prev').addEventListener('click', () => { go(cur - 1); play(); });
     win.addEventListener('pointerenter', () => clearInterval(timer));
-    win.addEventListener('pointerleave', play);
+    win.addEventListener('pointerleave', () => play());
     play();
 
     // light specks
@@ -98,9 +107,9 @@
         const ox = base ? base.cx : W * .66, oy = base ? base.cy : H * .5;
         ctx.clearRect(0, 0, W, H);
         for (const st of stars) {
-          st.tw += .03 * dt;
+          if (!paused) st.tw += .03 * dt;
           if (!reduce) {
-            st.y -= (.08 + st.z * .18) * dt;
+            if (!paused) st.y -= (.08 + st.z * .18) * dt;
             if (speed > .01) { const vx = st.x - ox, vy = st.y - oy, d = Math.hypot(vx, vy) || 1; st.x += vx / d * speed * (.4 + st.z); st.y += vy / d * speed * (.4 + st.z); }
             if (st.y < -4 || st.x < -4 || st.x > W + 4 || st.y > H + 4) {
               if (speed > .5) { st.x = ox + (Math.random() - .5) * 120; st.y = oy + (Math.random() - .5) * 90; }

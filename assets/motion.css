@@ -505,3 +505,37 @@ html.motion .vs:not(.play) .vs-us li .vs-ico{scale:0}
 @media(max-width:420px){.vs li{grid-template-columns:auto minmax(0,1fr);row-gap:2px}.vs b{grid-column:2;text-align:left}}
 @media(prefers-reduced-motion:reduce){.vs-us::before,.vs-mid{animation:none}.vs-us .vs-ico{animation:none!important;scale:1!important}.vs-diy li .vs-l::after,.vs-bar>i{transform:scaleX(1)!important;transition:none!important}}
 @media(max-width:860px){.vs-diy{padding-top:58px}.vs-us{padding-bottom:46px}}
+
+/* ================= focus pass: motion budget, pause controls, light quote band ================= */
+/* fewer decorative movements */
+.hx-badge{animation:none}
+.vs-us::before{display:none}
+.vs-mid{animation:none}
+.quote-band .form-card{animation:none;border:1px solid var(--line);background:var(--card);box-shadow:0 34px 70px -40px rgb(20 18 14 / .4),0 0 80px -30px color-mix(in srgb,#f58358 35%,transparent)}
+.btn{translate:none!important}
+
+/* pause controls */
+.m-pause,.hx-pause{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--soft);font-size:11px;cursor:pointer;display:inline-grid;place-items:center;letter-spacing:-1px;transition:background .3s,color .3s}
+.m-pause:hover{background:var(--mist);color:var(--ink)}
+.m-pause:focus-visible,.hx-pause:focus-visible{outline:2px solid #f58358;outline-offset:2px}
+.clients .wrap{grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:12px}
+.clients .wrap>.logos{grid-column:1 / -1}
+.logos.paused .m-track{animation-play-state:paused}
+.hx-pause{width:44px;height:44px;border:0;color:#f7a27f;font-size:12px}
+.hx-pause:hover{background:rgb(243 239 231 / .08)}
+.hx.is-paused .hx-slide.is-on img{animation-play-state:paused}
+
+/* quote band back to light, so it stands apart from the dark hero */
+.quote-band{background:var(--mist-2)!important;color:var(--ink)}
+.quote-band::before{background:radial-gradient(closest-side,color-mix(in srgb,#f58358 20%,transparent),transparent)}
+.quote-band::after{background:radial-gradient(closest-side,color-mix(in srgb,var(--sage) 16%,transparent),transparent)}
+.quote-band h2{color:var(--ink)}
+.quote-band .lead{color:var(--soft)}
+.quote-intro .ticks li{color:var(--ink);background:var(--card);border-color:var(--line);backdrop-filter:none;box-shadow:0 10px 24px -20px rgb(20 18 14 / .4)}
+.quote-intro .ticks li:hover{background:var(--card)}
+.q-watch circle:nth-of-type(1){stroke:var(--line)}
+.q-watch .hand{stroke:var(--ink)}
+.q-watch circle:last-of-type{fill:var(--ink)}
+
+/* shorter scroll zoom so the form arrives sooner */
+@media(min-width:961px){html.motion .hx{height:140vh}}
