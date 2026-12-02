@@ -12,23 +12,38 @@ html.lenis,html.lenis body{height:auto}
 /* ---------- scroll progress ---------- */
 .m-progress{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:70;background:var(--coral);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
 
-/* ---------- hero: layered composition ---------- */
+/* ---------- hero: layered 3D composition ---------- */
 .hero{position:relative;overflow:clip;isolation:isolate}
 .m-rings{position:absolute;z-index:-1;right:-12vw;top:-14vw;width:min(78vw,980px);aspect-ratio:1;pointer-events:none;opacity:.9}
 .m-rings circle{fill:none;stroke:var(--line);stroke-width:1.2}
 .m-rings .r-coral{stroke:var(--coral);stroke-opacity:.35;stroke-dasharray:2 10;stroke-linecap:round}
 .m-rings g{transform-origin:50% 50%;animation:m-spin 90s linear infinite}
 .m-glow{position:absolute;z-index:-1;left:-10vw;bottom:-18vw;width:46vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sage) 16%,transparent),transparent);pointer-events:none}
-.hero-visual{position:relative;isolation:isolate}
-.m-back{position:absolute;z-index:-1;left:-26px;top:34px;width:62%;height:70%;border-radius:28px;background:var(--fjord)}
+.hero-visual{position:relative;isolation:isolate;perspective:1700px;perspective-origin:35% 40%}
+.hero-stage{--rx:0deg;--ry:0deg;--sep:0;position:relative;transform-style:preserve-3d;transform-origin:45% 55%;transform:rotateX(calc(5deg + var(--rx) + var(--sep) * 12deg)) rotateY(calc(-11deg + var(--ry)))}
+.hero-stage .hero-photo{position:relative;width:88%;margin-left:auto;aspect-ratio:5/4;border-radius:28px;overflow:hidden;transform:translateZ(0);box-shadow:0 60px 90px -45px rgb(20 18 14 / .6),0 2px 6px rgb(20 18 14 / .08)}
+.hero-stage .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transform-origin:50% 40%;will-change:transform}
+.hero-card{position:absolute;z-index:2;left:-3%;top:36%;width:46%;aspect-ratio:4/3;margin:0;border-radius:18px;overflow:hidden;border:7px solid var(--card);background:var(--card);box-shadow:0 46px 70px -30px rgb(20 18 14 / .62);transform:translateZ(calc(90px + var(--sep) * 120px)) rotateZ(-6deg)}
+.hero-card img{width:100%;height:100%;object-fit:cover;object-position:center 22%;border-radius:11px}
+.hero-stage .float.f2{left:auto;right:-5%;top:9%;z-index:3;transform:translateZ(calc(150px + var(--sep) * 170px));box-shadow:0 26px 50px -24px rgb(20 18 14 / .5)}
+.avs{display:flex;flex:none}
+.avs img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--card);margin-left:-9px}
+.avs img:first-child{margin-left:0}
+.m-back{position:absolute;z-index:-1;left:1%;top:16%;width:62%;height:100%;border-radius:28px;background:var(--fjord);transform:translateZ(calc(-90px - var(--sep) * 90px))}
 .m-back::after{content:"";position:absolute;inset:18px;border-radius:18px;border:1px dashed rgb(243 239 231 / .22)}
-.m-frame{position:absolute;z-index:-1;right:-20px;top:-20px;width:46%;height:46%;border-radius:28px;border:1.5px solid var(--sage);opacity:.45}
-.m-dot{position:absolute;z-index:2;width:14px;height:14px;border-radius:50%;background:var(--coral);left:-7px;top:52%;box-shadow:0 0 0 8px color-mix(in srgb,var(--coral) 18%,transparent)}
-.hero-photo{position:relative;box-shadow:0 30px 60px -30px rgb(20 18 14 / .45)}
-.hero-photo img{transform-origin:50% 40%;will-change:transform}
+.m-frame{position:absolute;z-index:-1;right:-6%;top:-8%;width:52%;height:58%;border-radius:28px;border:1.5px solid var(--sage);opacity:.45;transform:translateZ(calc(-50px - var(--sep) * 60px))}
+.m-dot{position:absolute;z-index:4;width:14px;height:14px;border-radius:50%;background:var(--coral);left:9%;top:22%;box-shadow:0 0 0 8px color-mix(in srgb,var(--coral) 18%,transparent);transform:translateZ(110px)}
 .hero .float{animation:m-bob 6s ease-in-out infinite}
 .hero .form-card{box-shadow:0 2px 4px rgb(20 18 14 / .04),0 40px 80px -30px rgb(20 18 14 / .35)}
-@media(max-width:960px){.m-back{left:-10px;top:20px;width:70%}.m-frame{right:-8px;top:-10px}.m-rings{right:-40vw;top:-30vw;width:120vw}}
+@media(max-width:960px){
+  .hero-stage{transform:rotateX(calc(3deg + var(--rx) + var(--sep) * 8deg)) rotateY(calc(-6deg + var(--ry)))}
+  .hero-card{left:0;top:42%;width:44%;border-width:5px}
+  .hero-stage .float.f2{right:0;top:5%}
+  .m-back{left:0}.m-frame{right:-2%;top:-5%}
+  .m-rings{right:-40vw;top:-30vw;width:120vw}
+}
+@media(max-width:520px){.hero-stage .float.f2{font-size:12.5px;padding:10px 12px}.avs img{width:24px;height:24px}}
+@media(max-width:960px){.hero .form-card{margin:28px 0 0!important}.hero-visual{padding-top:18px}}
 
 /* hero entrance sequence */
 html.m-prep .hero *{transition:none!important}
@@ -37,21 +52,31 @@ html.motion .hero .h-line>span{display:block;transform:translateY(105%);transiti
 html.motion .hero .h-in{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.19,1,.22,1)}
 html.motion .hero-photo{clip-path:inset(100% 0 0 0 round 28px);transition:clip-path 1.6s cubic-bezier(.77,0,.18,1)}
 html.motion .hero-photo img{transform:scale(1.25);transition:transform 2.6s cubic-bezier(.19,1,.22,1)}
-html.motion .m-back{transform:translate(-40px,40px);opacity:0;transition:transform 1.6s cubic-bezier(.19,1,.22,1) .35s,opacity 1s ease .35s}
-html.motion .m-frame{transform:translate(30px,-30px) rotate(4deg);opacity:0;transition:transform 1.6s cubic-bezier(.19,1,.22,1) .55s,opacity 1s ease .55s}
-html.motion .m-dot{transform:scale(0);transition:transform .8s cubic-bezier(.34,1.56,.64,1) 1.3s}
-html.motion .hero .float{opacity:0;translate:0 16px;transition:opacity .8s ease 1.2s,translate 1s cubic-bezier(.19,1,.22,1) 1.2s}
-html.motion .hero .form-card{opacity:0;translate:0 70px;transition:opacity 1s ease .9s,translate 1.4s cubic-bezier(.19,1,.22,1) .9s}
+html.motion .hero-card{opacity:0;translate:-70px 110px;rotate:9deg;transition:opacity 1s ease .8s,translate 1.6s cubic-bezier(.19,1,.22,1) .8s,rotate 1.6s cubic-bezier(.19,1,.22,1) .8s}
+html.motion .m-back{opacity:0;translate:-50px 50px;transition:opacity 1s ease .35s,translate 1.6s cubic-bezier(.19,1,.22,1) .35s}
+html.motion .m-frame{opacity:0;translate:40px -40px;transition:opacity 1s ease .55s,translate 1.6s cubic-bezier(.19,1,.22,1) .55s}
+html.motion .m-dot{scale:0;transition:scale .8s cubic-bezier(.34,1.56,.64,1) 1.5s}
+html.motion .hero .float{opacity:0;scale:.85;transition:opacity .8s ease 1.3s,scale 1s cubic-bezier(.34,1.56,.64,1) 1.3s}
+html.motion .hero .form-card{opacity:0;translate:0 70px;transition:opacity 1s ease 1.05s,translate 1.4s cubic-bezier(.19,1,.22,1) 1.05s}
 html.motion .m-rings,html.motion .m-glow{opacity:0;transition:opacity 2.5s ease .2s}
 html.motion.loaded .hero .h-line>span{transform:none}
 html.motion.loaded .hero .h-in{opacity:1;transform:none}
 html.motion.loaded .hero-photo{clip-path:inset(0 0 0 0 round 28px)}
 html.motion.loaded .hero-photo img{transform:scale(1.06)}
-html.motion.loaded .m-back,html.motion.loaded .m-frame{transform:none;opacity:1}
-html.motion.loaded .m-frame{opacity:.45}
-html.motion.loaded .m-dot{transform:scale(1)}
-html.motion.loaded .hero .float,html.motion.loaded .hero .form-card{opacity:1;translate:0 0}
+html.motion.loaded .hero-card,html.motion.loaded .m-back{opacity:1;translate:0 0;rotate:0deg}
+html.motion.loaded .m-frame{opacity:.45;translate:0 0}
+html.motion.loaded .m-dot{scale:1}
+html.motion.loaded .hero .float{opacity:1;scale:1}
+html.motion.loaded .hero .form-card{opacity:1;translate:0 0}
 html.motion.loaded .m-rings,html.motion.loaded .m-glow{opacity:.9}
+
+/* ---------- "one partner" diagram: nodes drift gently, centre breathes ---------- */
+#hub .hub-node{animation:m-float calc(6s + var(--i) * .8s) ease-in-out calc(var(--i) * -1.3s) infinite}
+#hub .hub-core{transform-box:fill-box;transform-origin:center;animation:m-pulse 6s ease-in-out infinite}
+
+/* ---------- perspective hosts for scroll and hover tilt ---------- */
+.svc-grid,.refs,.team,.grow-intro,.hub-wrap,.incl,.plans{perspective:1600px}
+[data-tilt]{will-change:rotate}
 
 /* ---------- scroll reveals ---------- */
 html.motion [data-r]{transition:opacity 1s ease var(--d,0s),transform 1.2s cubic-bezier(.19,1,.22,1) var(--d,0s),clip-path 1.4s cubic-bezier(.77,0,.18,1) var(--d,0s),translate 1.2s cubic-bezier(.19,1,.22,1) var(--d,0s)}
@@ -134,11 +159,14 @@ html.motion #hub:not(.in) svg>*{opacity:0;transform:scale(.6)}
 
 /* ---------- keyframes ---------- */
 @keyframes m-spin{to{transform:rotate(360deg)}}
-@keyframes m-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes m-bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes m-float{0%,100%{translate:0 0}25%{translate:3px -6px}50%{translate:0 -10px}75%{translate:-3px -5px}}
+@keyframes m-pulse{0%,100%{scale:1}50%{scale:1.05}}
 
 /* ---------- reduced motion: everything visible and still ---------- */
 @media(prefers-reduced-motion:reduce){
   html.motion [data-r],html.motion .hero *,html.motion .hero-photo,html.motion .m-back,html.motion .m-frame{transition:none!important;animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important;translate:none!important}
-  .m-rings g,.hero .float{animation:none}
+  .m-rings g,.hero .float,#hub .hub-node,#hub .hub-core{animation:none}
+  .hero-stage{transform:none}.hero-card{transform:rotateZ(-4deg)}
   .svc.feature img,.ref.big img,.team .ph img{scale:1!important;translate:none!important}
 }

@@ -105,15 +105,19 @@
       s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgb(255 255 255 / .14)" stroke-dasharray="3 6"/>`;
       const pts = items.map((it, k) => { const a = -Math.PI / 2 + k * Math.PI * 2 / items.length; return [cx + R * Math.cos(a), cy + R * Math.sin(a), it]; });
       pts.forEach(([x, y]) => s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgb(255 255 255 / .22)" stroke-width="1.5"/>`);
-      pts.forEach(([x, y, [t, sub]]) => {
+      pts.forEach(([x, y, [t, sub]], k) => {
+        s += `<g class="hub-node" style="--i:${k}">`;
         s += `<circle cx="${x}" cy="${y}" r="${nr}" fill="#3d4538" stroke="rgb(255 255 255 / .2)"/>`;
         s += `<text x="${x}" y="${y + (small ? 5 : -2)}" text-anchor="middle" fill="#f3efe7" style="font-size:${small ? 12.5 : 14.5}px">${t}</text>`;
         if (!small) s += `<text x="${x}" y="${y + 17}" text-anchor="middle" fill="#d3ccbf" style="font-weight:400;font-size:12px">${sub}</text>`;
+        s += `</g>`;
       });
       const cr = nr * 1.25;
+      s += `<g class="hub-core">`;
       s += `<circle cx="${cx}" cy="${cy}" r="${cr}" fill="#f58358"/>`;
       s += `<text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="#20120a" style="font-size:${small ? 13 : 16}px;font-weight:700">Din bedrift</text>`;
       s += `<text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#3a1d0c" style="font-size:${small ? 11.5 : 13}px;font-weight:500">én kontaktperson</text>`;
+      s += `</g>`;
       hub.querySelector('svg').innerHTML = s;
       window.respirareI18n?.apply(hub);
     };

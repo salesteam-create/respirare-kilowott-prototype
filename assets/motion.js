@@ -19,9 +19,9 @@
     rings.innerHTML = '<g><circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="78"/><circle class="r-coral" cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="42"/></g>';
     hero.prepend(rings);
     const glow = document.createElement('div'); glow.className = 'm-glow'; glow.setAttribute('aria-hidden', 'true'); hero.prepend(glow);
-    const vis = $('.hero-visual', hero);
+    const vis = $('.hero-stage', hero) || $('.hero-visual', hero);
     if (vis) {
-      ['m-back', 'm-frame', 'm-dot'].forEach(c => { const d = document.createElement('div'); d.className = c; d.setAttribute('aria-hidden', 'true'); vis.prepend(d); });
+      ['m-dot', 'm-frame', 'm-back'].forEach(c => { const d = document.createElement('div'); d.className = c; d.setAttribute('aria-hidden', 'true'); vis.prepend(d); });
     }
   }
 
@@ -46,8 +46,6 @@
       root.classList.remove('m-prep');
       const go = () => requestAnimationFrame(() => requestAnimationFrame(() => {
         root.classList.add('loaded');
-        // after the entrance, let the badge follow the pointer without the entrance delay
-        setTimeout(() => $$('.hero .float').forEach(f => f.style.transition = 'opacity .4s ease, translate .7s cubic-bezier(.19,1,.22,1)'), 2600);
       }));
       const img = $('.hero-photo img', hero);
       const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
@@ -154,63 +152,112 @@
       requestAnimationFrame(tick);
     }
 
-    /* ---------- parallax, section curtains, progress bar ---------- */
+    /* ---------- depth: eased parallax, scroll tilt, hover tilt, section curtains, progress bar ---------- */
     const bar = document.createElement('div'); bar.className = 'm-progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
-    const px = [
-      ['.hero-photo img', -0.05], ['.m-back', 0.06], ['.m-frame', -0.09], ['.m-rings', 0.14], ['.m-glow', 0.1],
-      ['.svc.feature img', -0.07], ['.ref.big img', -0.06], ['.team .ph img', -0.06], ['.grow-ph', 0.04], ['.incl img', -0.04]
-    ].flatMap(([s, k]) => $$(s).map(el => { el.setAttribute('data-px', ''); return { el, k }; }));
-    $$('.svc.feature img, .ref.big img, .team .ph img').forEach(el => el.style.scale = '1.14');
-    const curtains = $$('.dark');
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const vh = innerHeight, small = innerWidth < 760;
-      for (const { el, k } of px) {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) continue;
-        const y = ((r.top + r.height / 2) - vh / 2) * k * (small ? 0.5 : 1);
-        el.style.translate = `0 ${y.toFixed(1)}px`;
-      }
-      for (const el of curtains) {
-        const r = el.getBoundingClientRect();
-        const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.7)));
-        const x = ((1 - p) * (small ? 3 : 5)).toFixed(2);
-        const rad = small ? 28 : 44;
-        el.style.clipPath = p >= 1 ? '' : `inset(0 ${x}% 0 ${x}% round ${rad}px ${rad}px 0 0)`;
-      }
-      const max = document.documentElement.scrollHeight - vh;
-      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
-    };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll);
-    update();
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-    /* ---------- hero depth: gentle tilt following the pointer ---------- */
-    const vis = $('.hero-visual');
-    if (vis && fine) {
-      const photo = $('.hero-photo', vis), back = $('.m-back', vis), frame = $('.m-frame', vis), badge = $('.float', vis);
-      let raf = 0;
+    // drifting layers: [selector, speed, reference element]
+    const drift = [];
+    const addDrift = (sel, k, ref = el => el.parentElement) => $$(sel).forEach((el, i) => {
+      const kk = typeof k === 'function' ? k(i) : k;
+      el.setAttribute('data-px', ''); drift.push({ el, k: kk, ref: ref(el), cur: 0 });
+    });
+    addDrift('.hero-stage .hero-photo img', -0.05);
+    addDrift('.m-rings', 0.14, el => el.parentElement); addDrift('.m-glow', 0.1);
+    addDrift('.svc.feature img', -0.07); addDrift('.ref.big img', -0.06); addDrift('.team .ph img', -0.06);
+    addDrift('.grow-ph', 0.035); addDrift('.incl img', -0.04);
+    // cards float at slightly different speeds so rows feel alive
+    addDrift('.plan', i => [0.03, -0.02, 0.04][i % 3]);
+    addDrift('.ref:not(.big)', i => [-0.035, 0.025, -0.045][i % 3]);
+    addDrift('.step', i => [0.02, -0.015, 0.03][i % 3]);
+    addDrift('.why > div', i => (i % 2 ? -0.012 : 0.018));
+    addDrift('.ccard', i => (i % 2 ? 0.03 : -0.02));
+    addDrift('.mosaic img', i => 0.03 * Math.sin(i * 0.9));
+    addDrift('.ben > div', i => [0.02, -0.02, 0.03][i % 3]);
+    addDrift('#hub', 0.05);
+    $$('.svc.feature img, .ref.big img, .team .ph img').forEach(el => el.style.scale = '1.14');
+
+    // tilting panels: scroll tilt (flat when centred) plus pointer tilt
+    const tilts = [];
+    const addTilt = (sel, sx, sy, hover) => $$(sel).forEach(el => {
+      el.setAttribute('data-tilt', ''); const t = { el, sx, sy, hx: 0, hy: 0, rx: 0, ry: 0, ref: el.parentElement };
+      tilts.push(t);
+      if (hover && fine) {
+        el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); t.hx = -((e.clientY - r.top) / r.height - 0.5) * hover; t.hy = ((e.clientX - r.left) / r.width - 0.5) * hover * 1.3; });
+        el.addEventListener('pointerleave', () => { t.hx = 0; t.hy = 0; });
+      }
+    });
+    addTilt('.svc.feature', 7, 0, 4);
+    addTilt('.ref.big', 6, 0, 4);
+    addTilt('.ref:not(.big)', 5, 0, 7);
+    addTilt('.team .ph', 3, -8, 6);
+    addTilt('.grow-ph', 3, 8, 6);
+    addTilt('#hub', 14, 0, 0);
+    addTilt('.incl img', 3, -6, 6);
+    addTilt('.plan', 4, 0, 6);
+
+    // hero stage depth
+    const stage = $('.hero-stage');
+    const hs = { rx: 0, ry: 0, trx: 0, try: 0, sep: 0 };
+    if (stage && fine) {
+      const vis = stage.parentElement;
       vis.addEventListener('pointermove', e => {
         const r = vis.getBoundingClientRect();
-        const mx = (e.clientX - r.left) / r.width - 0.5, my = (e.clientY - r.top) / r.height - 0.5;
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(() => {
-          if (photo) photo.style.transform = `perspective(1100px) rotateY(${(mx * 4).toFixed(2)}deg) rotateX(${(-my * 3).toFixed(2)}deg)`;
-          if (back) back.style.rotate = `${(mx * -1.5).toFixed(2)}deg`;
-          if (frame) frame.style.rotate = `${(mx * 2).toFixed(2)}deg`;
-          if (badge) badge.style.translate = `${(mx * -14).toFixed(1)}px ${(my * -10).toFixed(1)}px`;
-        });
+        hs.try = ((e.clientX - r.left) / r.width - 0.5) * 12;
+        hs.trx = -((e.clientY - r.top) / r.height - 0.5) * 8;
       });
-      vis.addEventListener('pointerleave', () => {
-        if (photo) photo.style.transform = '';
-        if (back) back.style.rotate = '';
-        if (frame) frame.style.rotate = '';
-        if (badge) badge.style.translate = '';
-      });
-      if (photo) photo.style.transition = 'clip-path 1.6s cubic-bezier(.77,0,.18,1), transform .8s cubic-bezier(.19,1,.22,1)';
+      vis.addEventListener('pointerleave', () => { hs.trx = 0; hs.try = 0; });
     }
+
+    const curtains = $$('.dark');
+    const frame = () => {
+      const vh = innerHeight, small = innerWidth < 760;
+      // read phase
+      const dTargets = drift.map(d => {
+        const r = d.ref.getBoundingClientRect();
+        if (r.bottom < -300 || r.top > vh + 300) return null;
+        return ((r.top + r.height / 2) - vh / 2) * d.k * (small ? 0.5 : 1);
+      });
+      const tTargets = tilts.map(t => {
+        const r = t.ref.getBoundingClientRect();
+        if (r.bottom < -300 || r.top > vh + 300) return null;
+        const p = clamp(((r.top + r.height / 2) - vh / 2) / (vh * 0.75), -1, 1);
+        const f = small ? 0.5 : 1;
+        return [t.sx * p * f + t.hx, t.sy * p * f + t.hy];
+      });
+      const heroH = stage ? stage.parentElement.getBoundingClientRect() : null;
+      const curt = curtains.map(el => el.getBoundingClientRect().top);
+      const max = document.documentElement.scrollHeight - vh;
+      // write phase (eased)
+      drift.forEach((d, i) => {
+        const tgt = dTargets[i]; if (tgt === null) return;
+        d.cur = lerp(d.cur, tgt, 0.09);
+        d.el.style.translate = `0 ${d.cur.toFixed(2)}px`;
+      });
+      tilts.forEach((t, i) => {
+        const tgt = tTargets[i]; if (tgt === null) return;
+        t.rx = lerp(t.rx, tgt[0], 0.08); t.ry = lerp(t.ry, tgt[1], 0.08);
+        const ang = Math.hypot(t.rx, t.ry);
+        t.el.style.rotate = ang < 0.02 ? 'none' : `${(t.rx / ang).toFixed(4)} ${(t.ry / ang).toFixed(4)} 0 ${ang.toFixed(3)}deg`;
+      });
+      if (stage && heroH) {
+        hs.rx = lerp(hs.rx, hs.trx, 0.07); hs.ry = lerp(hs.ry, hs.try, 0.07);
+        hs.sep = lerp(hs.sep, clamp(-heroH.top / (heroH.height * 1.1), 0, 1), 0.09);
+        stage.style.setProperty('--rx', hs.rx.toFixed(3) + 'deg');
+        stage.style.setProperty('--ry', hs.ry.toFixed(3) + 'deg');
+        stage.style.setProperty('--sep', hs.sep.toFixed(4));
+      }
+      curtains.forEach((el, i) => {
+        const p = clamp((vh - curt[i]) / (vh * 0.7), 0, 1);
+        const x = ((1 - p) * (small ? 3 : 5)).toFixed(2), rad = small ? 28 : 44;
+        el.style.clipPath = p >= 1 ? '' : `inset(0 ${x}% 0 ${x}% round ${rad}px ${rad}px 0 0)`;
+      });
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+    const onScroll = () => {};
 
     /* ---------- smooth scrolling ---------- */
     if (window.Lenis && fine) {
