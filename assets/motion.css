@@ -628,3 +628,8 @@ html.motion .vs:not(.play) .vs-us li .vs-ico{scale:0}
 .kontakt-x .btn-act{background:#1f1d1a;color:#f7f4ef}
 @media(max-width:600px){.kontakt-x .contact-list{grid-template-columns:minmax(0,1fr)}}
 .hz-title .w2{opacity:1;color:#ece6dc;text-shadow:0 2px 40px rgb(0 0 0 / .28)}
+
+/* accounting panel video */
+.svc.feature video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;min-height:320px;background:#2f352c}
+.svc.feature .m-imgwrap video{position:absolute;inset:0;min-height:0}
+.svc.feature video{object-position:50% 28%}

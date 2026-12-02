@@ -9,6 +9,8 @@
   const motion = !reduce && 'IntersectionObserver' in window;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (motion) root.classList.add('motion');
+  // background videos stay still for visitors who prefer reduced motion
+  if (reduce) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
 
   /* ---------- decorative layers (visual only, aria-hidden) ---------- */
   const hero = $('.hero');
@@ -66,7 +68,7 @@
     });
 
     // accounting panel: let the photo break out above the card
-    $$('.svc.feature > img').forEach(img => {
+    $$('.svc.feature > img, .svc.feature > video').forEach(img => {
       const wrap = document.createElement('div'); wrap.className = 'm-imgwrap';
       img.replaceWith(wrap); wrap.appendChild(img);
     });
@@ -249,13 +251,13 @@
     addDrift('.hero-bg', 0.05, el => el.parentElement);
     addDrift('.h-orb.o1', 0.16, el => el.parentElement); addDrift('.h-orb.o2', -0.1, el => el.parentElement); addDrift('.h-orb.o3', 0.26, el => el.parentElement);
     addDrift('.m-glow', 0.06);
-    addDrift('.svc.feature img', -0.05); addDrift('.ref.big img', -0.045); addDrift('.team .ph img', -0.045);
+    addDrift('.svc.feature video', -0.05); addDrift('.ref.big img', -0.045); addDrift('.team .ph img', -0.045);
     addDrift('.svc.feature .txt', 0.022, el => el.parentElement); addDrift('.ref.big .ref-txt', 0.02, el => el.parentElement);
     addDrift('.grow-ph', 0.025); addDrift('.incl img', -0.03);
     addDrift('#hub', 0.03);
     addDrift('.cine-bg', -0.1, el => el.parentElement);
     // selected images zoom gently while they cross the screen: [selector, scale entering, scale leaving]
-    const zooms = [['.svc.feature img', 1.18, 1.04], ['.ref.big img', 1.06, 1.16]]
+    const zooms = [['.svc.feature video', 1.06, 1], ['.ref.big img', 1.06, 1.16]]
       .flatMap(([sel, a, b]) => $$(sel).map(el => ({ el, a, b, cur: a, ref: el.parentElement })));
     zooms.forEach(z => z.el.style.scale = z.a);
     const heroEl = $('.hero'), heroImg = $('.hero-stage .hero-photo img');
