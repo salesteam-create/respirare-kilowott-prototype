@@ -104,15 +104,28 @@
       let s = `<circle class="breath" cx="${cx}" cy="${cy}" r="${R * 0.62}" fill="none" stroke="#c9d4bf" stroke-opacity=".35" stroke-width="1.5"/>`;
       s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgb(255 255 255 / .14)" stroke-dasharray="3 6"/>`;
       const pts = items.map((it, k) => { const a = -Math.PI / 2 + k * Math.PI * 2 / items.length; return [cx + R * Math.cos(a), cy + R * Math.sin(a), it]; });
+      // clock dial: 60 ticks between the centre and the orbit, 12 of them longer
+      const t0 = nr * 1.25 + 14, t1 = R - nr - 10;
+      let ticks = '';
+      for (let k = 0; k < 60; k++) {
+        const ang = k * Math.PI / 30, major = k % 5 === 0;
+        const r0 = major ? t1 - 14 : t1 - 7, x0 = cx + r0 * Math.cos(ang), y0 = cy + r0 * Math.sin(ang), x1 = cx + t1 * Math.cos(ang), y1 = cy + t1 * Math.sin(ang);
+        ticks += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="rgb(243 239 231 / ${major ? .5 : .2})" stroke-width="${major ? 2 : 1}" stroke-linecap="round"/>`;
+      }
+      s += `<g class="hub-dial">${ticks}</g>`;
+      s += `<g class="hub-orbit" data-cx="${cx}" data-cy="${cy}">`;
       pts.forEach(([x, y]) => s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgb(255 255 255 / .22)" stroke-width="1.5"/>`);
       pts.forEach(([x, y, [t, sub]], k) => {
-        s += `<g class="hub-node" style="--i:${k}">`;
+        s += `<g class="hub-node" style="--i:${k}" data-a="${(-90 + k * 360 / items.length)}">`;
         s += `<circle cx="${x}" cy="${y}" r="${nr}" fill="#3d4538" stroke="rgb(255 255 255 / .2)"/>`;
         s += `<text x="${x}" y="${y + (small ? 5 : -2)}" text-anchor="middle" fill="#f3efe7" style="font-size:${small ? 12.5 : 14.5}px">${t}</text>`;
         if (!small) s += `<text x="${x}" y="${y + 17}" text-anchor="middle" fill="#d3ccbf" style="font-weight:400;font-size:12px">${sub}</text>`;
         s += `</g>`;
       });
+      s += `</g>`;
       const cr = nr * 1.25;
+      // clock hand: from the centre to just inside the orbit, with a coral tip
+      s += `<g class="hub-hand"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - (R - nr - 4)}" stroke="#f58358" stroke-width="2" stroke-linecap="round"/><circle cx="${cx}" cy="${cy - (R - nr - 4)}" r="5" fill="#f58358"/></g>`;
       s += `<g class="hub-core">`;
       s += `<circle cx="${cx}" cy="${cy}" r="${cr}" fill="#f58358"/>`;
       s += `<text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="#20120a" style="font-size:${small ? 13 : 16}px;font-weight:700">Din bedrift</text>`;

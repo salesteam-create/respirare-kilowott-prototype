@@ -213,3 +213,31 @@ html.motion #hub:not(.in) svg>*{opacity:0;transform:scale(.6)}
 .mosaic img:hover{transform:translateY(-4px) scale(1.06)}
 .mosaic:hover img{filter:none}
 .m-glow{display:none}
+
+/* ================= cinematic "Om Respirare" ================= */
+.cine{position:relative;isolation:isolate;overflow:clip;background:#171612;color:#f3efe7;border:0;min-height:min(112svh,1080px);display:flex;align-items:flex-end;padding-top:clamp(140px,18vw,260px)}
+.cine>.wrap{width:100%}
+.cine-bg{position:absolute;inset:-12% 0;z-index:-2}
+.cine-bg img{width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:saturate(.82) contrast(1.04)}
+.cine::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgb(23 22 18 / .62) 0%,rgb(23 22 18 / .28) 26%,rgb(23 22 18 / .62) 55%,rgb(23 22 18 / .94) 80%,#171612 100%),linear-gradient(90deg,rgb(23 22 18 / .55),transparent 65%)}
+.cine .kicker{color:#f58358}
+.cine-title{font-size:clamp(50px,9.4vw,156px);line-height:.9;letter-spacing:-.035em;color:#f7f4ef;max-width:17.5ch;margin-top:4px;will-change:translate}
+.cine-foot{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end;margin-top:clamp(36px,5vw,64px)}
+.cine .lead{color:rgb(243 239 231 / .82);max-width:58ch}
+.cine .lead+.lead{margin-top:14px}
+.cine .figs{margin-top:0}
+.cine .figs div{border-top-color:rgb(243 239 231 / .25)}
+.cine .figs b{color:#f7f4ef}
+.cine .figs span{color:rgb(243 239 231 / .7)}
+.cine .mosaic{margin-top:clamp(44px,5vw,76px)}
+.cine .mosaic img{box-shadow:0 12px 26px -14px rgb(0 0 0 / .7)}
+.cine .mosaic .more{background:rgb(243 239 231 / .12);color:#f3efe7}
+@media(max-width:860px){.cine-foot{grid-template-columns:minmax(0,1fr)}.cine{min-height:0}}
+
+/* ================= "one partner" diagram as a clock ================= */
+#hub .hub-orbit,#hub .hub-hand{transform-box:view-box}
+#hub .hub-node circle{transition:fill .7s ease,stroke .7s ease}
+#hub .hub-node{transition:scale .7s cubic-bezier(.19,1,.22,1)}
+#hub .hub-node.lit{scale:1.07}
+#hub .hub-node.lit circle{fill:#4a5444;stroke:#f58358}
+#hub .hub-node{transform-box:fill-box;transform-origin:center}

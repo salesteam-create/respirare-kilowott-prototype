@@ -63,6 +63,9 @@
     // headings and intro text
     tag('.sec-head h2, .dark h2, .grow-intro h2, .faq h2, .team h2, .incl h2, .lp-hero h1, .quote-intro h2', 'mask');
     group('.quote-intro', ':scope > *:not(h2)', 'up', 0.1);
+    tag('.cine-title', 'mask');
+    tag('.cine .kicker', 'fade');
+    group('.cine-text', 'p', 'up', 0.1);
     tag('.quote-band .form-card', 'up', 0, 0.15);
     group('.sec-head', '.lead', 'up', 0);
     $$('.sec-head .lead').forEach(el => el.style.setProperty('--d', '.15s'));
@@ -165,6 +168,7 @@
     addDrift('.svc.feature img', -0.05); addDrift('.ref.big img', -0.045); addDrift('.team .ph img', -0.045);
     addDrift('.grow-ph', 0.025); addDrift('.incl img', -0.03);
     addDrift('#hub', 0.03);
+    addDrift('.cine-bg', -0.1, el => el.parentElement);
     $$('.svc.feature img, .ref.big img, .team .ph img').forEach(el => el.style.scale = '1.1');
 
     // tilting panels: scroll tilt (flat when centred) plus pointer tilt
@@ -245,6 +249,51 @@
     };
     requestAnimationFrame(frame);
     const onScroll = () => {};
+
+
+    /* ---------- clock: dial hand ticks round, services orbit the centre, the passed node lights up ---------- */
+    const hubEl = $('#hub');
+    const cine = $('.cine'), cineTitle = $('.cine-title'), cineImg = $('.cine-bg img');
+    let ctx = 0;
+    if (hubEl || cine) {
+      const start = performance.now();
+      const ORBIT = 140;      // seconds per orbit of the services
+      const TICK = 0.5;       // seconds per tick of the hand (60 ticks = 30 s per turn)
+      const ease = f => 1 - Math.pow(1 - Math.min(1, f / 0.28), 3);
+      const clockFrame = now => {
+        const t = (now - start) / 1000, vh = innerHeight;
+        const svg = hubEl && hubEl.querySelector('svg');
+        const orbit = svg && svg.querySelector('.hub-orbit');
+        if (orbit) {
+          const r = hubEl.getBoundingClientRect();
+          if (r.bottom > -100 && r.top < vh + 100) {
+            const cx = orbit.dataset.cx, cy = orbit.dataset.cy;
+            const a = (t / ORBIT) * 360;
+            const k = Math.floor(t / TICK), h = ((k + ease(t / TICK - k)) * 6) % 360;
+            orbit.style.transformBox = 'view-box'; orbit.style.transformOrigin = `${cx}px ${cy}px`; orbit.style.rotate = a.toFixed(3) + 'deg';
+            const hand = svg.querySelector('.hub-hand');
+            if (hand) { hand.style.transformBox = 'view-box'; hand.style.transformOrigin = `${cx}px ${cy}px`; hand.style.rotate = h.toFixed(2) + 'deg'; }
+            svg.querySelectorAll('.hub-node').forEach(n => {
+              n.style.rotate = (-a).toFixed(3) + 'deg';
+              const na = ((+n.dataset.a + 90 + a) % 360 + 360) % 360;
+              const d = Math.abs(((na - h + 540) % 360) - 180);
+              n.classList.toggle('lit', d < 15);
+            });
+          }
+        }
+        if (cine && cineTitle) {
+          const r = cine.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < vh) {
+            const p = Math.max(-1, Math.min(1, ((r.top + r.height / 2) - vh / 2) / vh));
+            ctx = ctx + (p * 90 - ctx) * 0.08;
+            cineTitle.style.translate = `${ctx.toFixed(1)}px 0`;
+            if (cineImg) cineImg.style.scale = (1.08 + p * 0.05).toFixed(4);
+          }
+        }
+        requestAnimationFrame(clockFrame);
+      };
+      requestAnimationFrame(clockFrame);
+    }
 
     /* ---------- smooth scrolling ---------- */
     if (window.Lenis && fine) {
