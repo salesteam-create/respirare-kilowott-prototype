@@ -278,6 +278,11 @@
     "Autorisert regnskapsfører med fast månedspris og fast kontaktperson. Få et uforpliktende fastpristilbud.": "Authorised accountant with a fixed monthly price and a dedicated contact. Get a no-obligation fixed-price quote.",
     "Samarbeid på regnskapskontoret hos Respirare Accounting": "Colleagues working together at the Respirare Accounting office",
     "To kolleger i Respirare ser på løsningen sammen ved PC-en": "Two Respirare colleagues reviewing a solution together at the computer",
+    "Teamet i Stavanger": "The Stavanger team",
+    "Regnskapskontoret i Kristiansand": "The Kristiansand office",
+    "Rådgivere i arbeid": "Advisers at work",
+    "Forrige bilde": "Previous image",
+    "Neste bilde": "Next image",
     /* dynamic: hub diagram and form confirmation */
     "Løpende bokføring": "Ongoing bookkeeping", "Lønn og A-melding": "Payroll and A-melding", "Skatt og årsregnskap": "Tax and annual accounts",
     "Rådgivning og styring": "Advice and control", "Personal og arbeidsmiljø": "People and workplace", "Business Central m.fl.": "Business Central etc.",
