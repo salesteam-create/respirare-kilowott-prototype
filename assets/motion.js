@@ -48,6 +48,85 @@
       Promise.race([Promise.all([fonts, pic]), new Promise(r => setTimeout(r, 1400))]).then(go);
     }
 
+
+    /* ================= living details ================= */
+    // client logos: a slow, endless ribbon (pauses on hover)
+    $$('.logos').forEach(box => {
+      const items = [...box.children];
+      if (!items.length) return;
+      const g1 = document.createElement('div'); g1.className = 'm-group'; items.forEach(i => g1.appendChild(i));
+      const g2 = g1.cloneNode(true); g2.setAttribute('aria-hidden', 'true'); $$('img', g2).forEach(i => i.alt = '');
+      const track = document.createElement('div'); track.className = 'm-track'; track.append(g1, g2);
+      box.appendChild(track); box.classList.add('m-marquee');
+    });
+
+    // accounting panel: let the photo break out above the card
+    $$('.svc.feature > img').forEach(img => {
+      const wrap = document.createElement('div'); wrap.className = 'm-imgwrap';
+      img.replaceWith(wrap); wrap.appendChild(img);
+    });
+
+    // hero scroll cue
+    if (hero) { const cue = document.createElement('div'); cue.className = 'm-cue'; cue.setAttribute('aria-hidden', 'true'); cue.innerHTML = '<i></i>'; hero.appendChild(cue); }
+
+    // switching process: a coral line fills across the steps while scrolling
+    const stepRails = $$('.steps').map(st => {
+      const line = document.createElement('div'); line.className = 'm-line'; line.setAttribute('aria-hidden', 'true'); line.innerHTML = '<i></i>';
+      st.appendChild(line);
+      return { st, fill: line.firstChild, steps: $$('.step', st), cur: 0 };
+    });
+
+    // "room to grow": the contact person's portrait follows the cursor over a row
+    if (fine) {
+      const peek = document.createElement('div'); peek.className = 'm-peek'; peek.setAttribute('aria-hidden', 'true'); peek.innerHTML = '<img alt="">';
+      document.body.appendChild(peek);
+      const pimg = peek.firstChild; const pk = { x: 0, y: 0, tx: 0, ty: 0, on: false };
+      $$('.g-row').forEach(row => {
+        const src = row.querySelector('.g-who img');
+        if (!src) return;
+        row.addEventListener('pointerenter', e => { pimg.src = src.src; pk.x = pk.tx = e.clientX + 28; pk.y = pk.ty = e.clientY - 100; pk.on = true; peek.classList.add('on'); });
+        row.addEventListener('pointermove', e => { pk.tx = e.clientX + 28; pk.ty = e.clientY - 100; });
+        row.addEventListener('pointerleave', () => { pk.on = false; peek.classList.remove('on'); });
+      });
+      const loop = () => {
+        if (pk.on || peek.classList.contains('on')) {
+          const dx = pk.tx - pk.x;
+          pk.x += dx * 0.16; pk.y += (pk.ty - pk.y) * 0.16;
+          peek.style.transform = `translate3d(${pk.x.toFixed(1)}px, ${pk.y.toFixed(1)}px, 0) rotate(${Math.max(-8, Math.min(8, dx * 0.12)).toFixed(2)}deg)`;
+        }
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+
+      // main buttons lean gently toward the cursor
+      $$('.hero .btn, .quote-band .btn-act, .cta-band .btn, .consult .btn-act').forEach(b => {
+        b.addEventListener('pointermove', e => {
+          const r = b.getBoundingClientRect();
+          const x = Math.max(-7, Math.min(7, (e.clientX - r.left - r.width / 2) * 0.18));
+          const y = Math.max(-5, Math.min(5, (e.clientY - r.top - r.height / 2) * 0.25));
+          b.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+        });
+        b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+      });
+    }
+
+    // step rail progress (own light loop)
+    if (stepRails.length) {
+      const railLoop = () => {
+        const vh = innerHeight;
+        stepRails.forEach(rl => {
+          const r = rl.st.getBoundingClientRect();
+          if (r.bottom < -100 || r.top > vh + 100) return;
+          const target = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (vh * 0.55)));
+          rl.cur += (target - rl.cur) * 0.08;
+          rl.fill.style.transform = `scaleX(${rl.cur.toFixed(4)})`;
+          rl.steps.forEach((s, i) => s.classList.toggle('reached', rl.cur > i / rl.steps.length + 0.01));
+        });
+        requestAnimationFrame(railLoop);
+      };
+      requestAnimationFrame(railLoop);
+    }
+
     /* ---------- scroll reveals ---------- */
     const tag = (sel, kind, step = 0, base = 0) => $$(sel).forEach((el, i) => {
       if (el.hasAttribute('data-r') || el.closest('.hero')) return;
@@ -90,7 +169,7 @@
     group('.mosaic', ':scope > *', 'pop', 0.035);
     // proof, logos
     group('.proof .wrap', ':scope > *', 'fade', 0.1);
-    group('.logos', 'img', 'pop', 0.05);
+    tag('.logos', 'fade', 0, 0.1);
     tag('.clients .wrap > span', 'fade');
     // faq, contact, footer, landing extras
     group('.faq > div:first-child', ':scope > *:not(h2)', 'up', 0.1);
