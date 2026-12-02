@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Regnskapsfører med fastpris | Respirare</title>
+<meta name="description" content="Autorisert regnskapsfører med fast månedspris og fast kontaktperson. Få fastpristilbud innen 48 timer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.variants{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.variants a{font-size:13px;font-weight:600;text-decoration:none;padding:3px 10px;border-radius:999px;border:1px solid currentColor;opacity:.7}
+.variants a[aria-pressed=true]{opacity:1;background:#6a3a1e;color:#fff4ec;border-color:#6a3a1e}
+.lp-hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:start}
+.lp-hero h1{max-width:16ch;font-size:clamp(36px,4.6vw,58px)}
+.rating{display:flex;gap:14px;align-items:center;margin-top:30px;font-size:14.5px;color:var(--soft)}
+.rating b{color:var(--ink)}
+.ben{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ben div{padding:28px;border-radius:var(--r);background:var(--mist-2);border:1px solid var(--line)}
+.ben b{font:500 40px/1 Newsreader,Georgia,serif;display:block;margin-bottom:10px;color:var(--act-hover)}
+.ben h3{margin-bottom:8px}
+.ben p{color:var(--soft)}
+.incl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.incl img{border-radius:24px;aspect-ratio:4/3.2;object-fit:cover;width:100%}
+.checks{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+.checks li{display:flex;gap:10px;font-weight:500}
+.checks svg{flex:none;width:20px;height:20px;margin-top:3px;color:var(--good)}
+@media(max-width:900px){.lp-hero .wrap,.incl{grid-template-columns:minmax(0,1fr)}.ben{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.checks{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-lp>
+
+<div class="proto">
+  <div class="variants"><span>Prototype. Forhåndsvis annonsevariant:</span>
+    <a href="#kristiansand" data-variant>Google Ads Kristiansand</a>
+    <a href="#stavanger" data-variant>Google Ads Stavanger</a>
+    <a href="#linkedin" data-variant>LinkedIn</a>
+    <a href="index.html">← Forsiden</a>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Respirare, til forsiden">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0c3540"/><path d="M9 22c3.5-5 7.5-5 11 0s7.5 5 11 0" fill="none" stroke="#f2793d" stroke-width="2.6" stroke-linecap="round"/><path d="M11 16c3-3.6 6-3.6 9 0s6 3.6 9 0" fill="none" stroke="#9fd6c8" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>
+      <span>Respirare<small>Regnskap og rådgivning</small></span>
+    </a>
+    <a class="tel" href="tel:+4738000000" style="margin-left:auto">Ring 38 00 00 00</a>
+    <a class="btn btn-act" href="#skjema">Få fastpristilbud</a>
+  </div>
+</header>
+
+<main>
+<section class="band lp-hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Autoriserte regnskapsførere i <span data-city>Kristiansand</span></span>
+      <h1 data-headline>Regnskapsfører i Kristiansand med fast pris og fast kontaktperson</h1>
+      <p class="lead" style="margin-top:22px">Bokføring, lønn, MVA og årsoppgjør til en fast månedspris. Du får én regnskapsfører som kjenner bedriften din og svarer innen én arbeidsdag.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Fastpristilbud innen 48 timer</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Vi ordner hele byttet fra forrige regnskapsfører</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Ingen bindingstid</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Tripletex, PowerOffice Go, 24SevenOffice og Business Central</li>
+      </ul>
+      <div class="rating"><span class="stars">★★★★★</span><span><b>Google-vurdering</b> vises her når den er klar (eksempel)</span></div>
+    </div>
+
+    <div class="form-card" id="skjema" data-hide-mcta>
+      <h3>Hva vil regnskapet koste deg?</h3>
+      <p class="sub">Svar på tre spørsmål, så sender vi et konkret fastpristilbud.</p>
+      <form class="lf" novalidate>
+        <div class="prog"><i></i><i></i></div>
+        <div class="stp">
+          <span class="legend">Selskapsform</span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="selskapsform" value="AS" checked><span>AS</span></label>
+            <label class="chip"><input type="radio" name="selskapsform" value="ENK"><span>Enkeltpersonforetak</span></label>
+            <label class="chip"><input type="radio" name="selskapsform" value="Oppstart"><span>Skal starte opp</span></label>
+          </div>
+          <span class="legend">Trenger du lønn?</span>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="tjeneste" value="Lønn" checked><span>Ja, vi har ansatte</span></label>
+            <label class="chip"><input type="checkbox" name="tjeneste" value="CFO-rådgivning"><span>Også CFO-rådgivning</span></label>
+          </div>
+          <div class="two">
+            <div class="field"><label for="l-ans">Antall ansatte</label><select id="l-ans" name="ansatte"><option value="0">Bare meg</option><option value="3" selected>1–5</option><option value="10">6–15</option><option value="25">16–40</option><option value="60">Over 40</option></select></div>
+            <div class="field"><label for="l-bilag">Bilag per måned</label><select id="l-bilag" name="bilag"><option value="20">Under 30</option><option value="60" selected>30–100</option><option value="180">100–250</option><option value="350">Over 250</option></select></div>
+          </div>
+          <div class="form-nav"><span></span><button class="btn btn-act" data-next>Se prisindikasjon <span class="arr">→</span></button></div>
+        </div>
+        <div class="stp" hidden>
+          <div class="estimate"><span>Foreløpig prisindikasjon per måned, eks. mva.</span><b data-estimate>kr –</b><span>Eksempeltall i prototypen.</span></div>
+          <div class="two">
+            <div class="field"><label for="l-navn">Navn</label><input id="l-navn" name="navn" autocomplete="name" required></div>
+            <div class="field"><label for="l-tlf">Telefon</label><input id="l-tlf" name="telefon" type="tel" autocomplete="tel" required></div>
+          </div>
+          <div class="field"><label for="l-epost">E-post</label><input id="l-epost" name="epost" type="email" autocomplete="email" required></div>
+          <label class="consent"><input type="checkbox" required> Jeg godtar at Respirare kontakter meg om tilbudet.</label>
+          <div class="form-nav"><button class="back" data-back>← Tilbake</button><button class="btn btn-act" type="submit">Send meg tilbud <span class="arr">→</span></button></div>
+        </div>
+      </form>
+      <div class="assure"><span>Uforpliktende</span><span>Svar innen 48 t</span><span>Data lagres trygt</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" aria-label="Systemer vi jobber i">
+  <div class="wrap"><span>Vi jobber i systemene du allerede bruker</span><div class="sys"><b>Tripletex</b><b>PowerOffice Go</b><b>24SevenOffice</b><b>Business Central</b></div></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Tre grunner til at bedrifter i <span data-city>Kristiansand</span> bytter til oss</h2><p class="lead">Det handler sjelden om pris alene. Det handler om å få svar, forstå tallene og slippe overraskelser.</p></div>
+    <div class="ben">
+      <div><b>kr</b><h3>Fast pris hver måned</h3><p>Du vet nøyaktig hva regnskapet koster. Ekstraarbeid avtales alltid før det gjøres.</p></div>
+      <div><b>1</b><h3>Én fast kontaktperson</h3><p>Samme autoriserte regnskapsfører hele året, med svar innen én arbeidsdag.</p></div>
+      <div><b>+</b><h3>Rådgivning når du trenger det</h3><p>CFO, HR og ERP-spesialister sitter i samme hus, så du slipper å lete etter flere leverandører.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--mist-2);border-block:1px solid var(--line)">
+  <div class="wrap incl">
+    <img src="assets/img/year-end-papers.jpg" alt="Regnskapsdokumenter og kalkulator på et skrivebord" loading="lazy">
+    <div>
+      <h2>Dette er inkludert i fastprisen</h2>
+      <p class="lead" style="margin-top:16px">Alt står tydelig i tilbudet, slik at du vet hva du betaler for.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Løpende bokføring</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Bankavstemming</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>MVA-oppgaver</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Lønn og A-melding</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Årsoppgjør og skattemelding</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Månedlig rapport</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Fakturering og purring</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Fast kontaktperson</li>
+      </ul>
+      <div class="hero-ctas"><a class="btn btn-act" href="#skjema">Få fastpristilbud <span class="arr">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Fra første samtale til ferdig bytte på to uker</h2><p class="lead">Vi henter regnskapet fra din nåværende regnskapsfører og passer på alle frister.</p></div>
+    <div class="steps">
+      <div class="step"><span class="when">Dag 1</span><h3>Kort samtale</h3><p>Vi ringer deg tilbake og lærer bedriften din å kjenne.</p></div>
+      <div class="step"><span class="when">Innen 48 timer</span><h3>Fastpristilbud</h3><p>Skriftlig tilbud med fast pris og tydelig innhold.</p></div>
+      <div class="step"><span class="when">Innen 2 uker</span><h3>Vi tar over</h3><p>Vi ordner overgangen. Du får en fast kontaktperson.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap quotes">
+    <figure class="quote big" style="margin:0">
+      <span class="sample">Eksempel, byttes med ekte sitat</span>
+      <blockquote>«Vi byttet regnskapsfører midt i året. Respirare tok seg av alt, og for første gang forstår jeg hva tallene betyr for bedriften.»</blockquote>
+      <figcaption class="who"><span class="av">DL</span><div>Daglig leder<span>Servicebedrift, 9 ansatte</span></div></figcaption>
+    </figure>
+    <div class="cta-band" style="grid-template-columns:minmax(0,1fr)">
+      <h3 style="font-size:clamp(24px,2.4vw,32px)">Usikker på om det lønner seg å bytte?</h3>
+      <p style="color:var(--soft)">Ring oss for en ærlig vurdering. Det tar ti minutter og forplikter ingenting.</p>
+      <div class="hero-ctas" style="margin-top:4px"><a class="btn btn-act" href="#skjema">Få tilbud <span class="arr">→</span></a><a class="btn btn-ghost" href="tel:+4738000000">Ring 38 00 00 00</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="background:var(--mist-2);border-top:1px solid var(--line)">
+  <div class="wrap faq">
+    <div><h2>Spørsmål om regnskap</h2></div>
+    <div>
+      <details open><summary><span>Hva koster en regnskapsfører i <span data-city>Kristiansand</span>?</span></summary><p>Prisen avhenger av bilag, ansatte og tjenester. Du får alltid en fast månedspris før vi starter. Skjemaet øverst gir deg en indikasjon på under ett minutt.</p></details>
+      <details><summary>Hvor lang tid tar det å bytte regnskapsfører?</summary><p>Vanligvis under to uker. Vi tar kontakt med din nåværende regnskapsfører og henter over alt.</p></details>
+      <details><summary>Er det bindingstid?</summary><p>Nei. Vi vil at du blir fordi du er fornøyd.</p></details>
+      <details><summary>Må jeg møte opp på kontoret?</summary><p>Nei. De fleste kunder samarbeider digitalt, men du er alltid velkommen innom.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="base" style="margin-top:0;border:0;padding-top:0"><span>© 2026 Respirare · Autoriserte regnskapsførere i Kristiansand og Stavanger</span><span><a href="index.html" style="display:inline">Til forsiden</a> · Personvern</span></div>
+  </div>
+</footer>
+
+<div class="mcta"><a class="btn btn-ghost" href="tel:+4738000000">Ring oss</a><a class="btn btn-act" href="#skjema">Få tilbud</a></div>
+<script src="assets/main.js"></script>
+</body>
+</html>
