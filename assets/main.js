@@ -136,4 +136,10 @@
     };
     addEventListener('hashchange', () => { apply(); window.respirareI18n?.apply(document.body); }); apply();
   }
+
+  /* "room to grow" rows pre-select the topic in the consultation form */
+  $$('[data-topic]').forEach(a => a.addEventListener('click', () => {
+    const r = document.querySelector('input[name="tema"][value="' + a.dataset.topic + '"]');
+    if (r) r.checked = true;
+  }));
 }
