@@ -242,7 +242,7 @@
       const kk = typeof k === 'function' ? k(i) : k;
       el.setAttribute('data-px', ''); drift.push({ el, k: kk, ref: ref(el), cur: 0 });
     });
-    addDrift('.hero-stage .hero-photo img', -0.035);
+    addDrift('.hero-bg', 0.06, el => el.parentElement);
     addDrift('.m-glow', 0.06);
     addDrift('.svc.feature img', -0.05); addDrift('.ref.big img', -0.045); addDrift('.team .ph img', -0.045);
     addDrift('.svc.feature .txt', 0.022, el => el.parentElement); addDrift('.ref.big .ref-txt', 0.02, el => el.parentElement);
@@ -329,7 +329,7 @@
         if (r.bottom > -100) {
           hp = lerp(hp, clamp(-r.top / (r.height * 0.9), 0, 1), 0.09);
           heroEl.style.setProperty('--hp', hp.toFixed(4));
-          if (heroImg) heroImg.style.scale = (1 + hp * 0.12).toFixed(4);
+          if (heroImg) heroImg.style.scale = (1 + hp * 0.06).toFixed(4);
         }
       }
       if (stage && heroH) {
