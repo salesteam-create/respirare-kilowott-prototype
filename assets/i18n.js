@@ -287,6 +287,7 @@
     "Spill av animasjon": "Play animation",
     "Vi tar oss av": "We’ve got the",
     "tallene.": "numbers covered.",
+    "Lukk meny": "Close menu",
     /* dynamic: hub diagram and form confirmation */
     "Løpende bokføring": "Ongoing bookkeeping", "Lønn og A-melding": "Payroll and A-melding", "Skatt og årsregnskap": "Tax and annual accounts",
     "Rådgivning og styring": "Advice and control", "Personal og arbeidsmiljø": "People and workplace", "Business Central m.fl.": "Business Central etc.",
