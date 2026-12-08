@@ -106,61 +106,96 @@
       '<rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>'
     ];
     let geo = null;
-    // each chip = rounded pill with an icon disc and one label; widths follow the (possibly translated) text
-    const fitPills = () => {
-      if (!geo) return;
-      hub.querySelectorAll('.hub-node').forEach(g => {
-        const t = g.querySelector('.hub-t'), rect = g.querySelector('.hub-pill'), disc = g.querySelector('.hub-disc'), ico = g.querySelector('.hub-ico');
-        if (!t || !rect) return;
-        const w = geo.fixed ? geo.maxW : Math.min(geo.maxW, t.getComputedTextLength() + geo.ph + 22);
-        const x = +g.dataset.x - w / 2, y = +g.dataset.y - geo.ph / 2;
-        rect.setAttribute('x', x.toFixed(1)); rect.setAttribute('y', y.toFixed(1)); rect.setAttribute('width', w.toFixed(1));
-        const icx = x + geo.ph / 2, icy = +g.dataset.y;
-        disc.setAttribute('cx', icx.toFixed(1)); disc.setAttribute('cy', icy.toFixed(1));
-        ico.setAttribute('transform', `translate(${(icx - geo.is * 12).toFixed(1)} ${(icy - geo.is * 12).toFixed(1)}) scale(${geo.is.toFixed(3)})`);
-        t.setAttribute('x', (x + geo.ph + 4).toFixed(1));
-      });
-    };
+    // label backgrounds follow the (possibly translated) text width
+    const fitPills = () => hub.querySelectorAll('.hub-node').forEach(g => {
+      const t = g.querySelector('.hub-lbl'), r = g.querySelector('.hub-lblbg');
+      if (!t || !r) return;
+      const w = t.getComputedTextLength() + 20;
+      r.setAttribute('width', w.toFixed(1)); r.setAttribute('x', (+t.getAttribute('x') - w / 2).toFixed(1));
+    });
     const draw = () => {
       const W = hub.clientWidth, H = hub.clientHeight, cx = W / 2, cy = H / 2;
-      const small = W < 440, m = Math.min(W, H);
-      const ph = small ? 40 : 50;                        // chip height
-      const fs = small ? 12.5 : 15;                      // label size
-      const estW = 15 * fs * 0.56 + ph + 22;             // widest label ("ERP og systemer")
-      const R = Math.max(small ? 100 : 150, Math.min((W / 2 - estW / 2 - 4) / 0.866, H / 2 - ph / 2 - 6));
-      const cr = W < 440 ? Math.min(54, W * 0.15) : Math.max(42, Math.min(R * 0.46, m * 0.15));
-      geo = { ph, maxW: (W / 2 - 0.866 * R - 4) * 2, is: (ph * 0.36) / 24 };
-      let s = '<defs><radialGradient id="hubSun" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#fab49a"/><stop offset=".55" stop-color="#f58358"/><stop offset="1" stop-color="#dc6a42"/></radialGradient>'
-        + '<radialGradient id="hubGlow"><stop offset="0" stop-color="#f58358" stop-opacity=".22"/><stop offset="1" stop-color="#f58358" stop-opacity="0"/></radialGradient></defs>';
-      // phones: the sun on top, the services in a two-column grid below
-      const stack = W < 440, colW = (W - 10) / 2, sunY = stack ? cr + 14 : cy;
-      if (stack) { geo.maxW = colW - 6; geo.fixed = true; }
-      const pos = k => stack
-        ? [colW / 2 + (k % 2) * (colW + 10), sunY + cr + 40 + Math.floor(k / 2) * (ph + 12)]
-        : [cx + R * Math.cos(-Math.PI / 2 + k * Math.PI / 3), cy + R * Math.sin(-Math.PI / 2 + k * Math.PI / 3)];
-      s += `<circle cx="${cx}" cy="${sunY}" r="${(cr * 2.2).toFixed(1)}" fill="url(#hubGlow)"/>`;
-      if (!stack) {
-        s += `<circle class="hub-ring" cx="${cx}" cy="${cy}" r="${R.toFixed(1)}"/>`;
-        s += `<circle class="hub-ring inner" cx="${cx}" cy="${cy}" r="${(cr + (R - cr) * 0.42).toFixed(1)}"/>`;
+      const small = W < 460;
+      const nr = small ? 21 : 30;                         // node circle radius
+      const fs = small ? 11.5 : 14;                       // label size
+      const lblH = fs + 12, halfLbl = (small ? 15 : 16) * fs * 0.3;
+      const R = Math.min((W / 2 - halfLbl - 4) / 0.866, H / 2 - nr - lblH - 14, small ? 130 : 210);
+      const cr = R * (small ? 0.3 : 0.27);
+      let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      const P = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      const ang = k => -Math.PI / 2 + k * Math.PI / 3;
+      let s = '<defs>'
+        + '<radialGradient id="nCore" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fbbfa8"/><stop offset=".55" stop-color="#f58358"/><stop offset="1" stop-color="#cf5d36"/></radialGradient>'
+        + '<radialGradient id="nGlow"><stop offset="0" stop-color="#f58358" stop-opacity=".45"/><stop offset=".45" stop-color="#f58358" stop-opacity=".12"/><stop offset="1" stop-color="#f58358" stop-opacity="0"/></radialGradient>'
+        + '<radialGradient id="nSage"><stop offset="0" stop-color="#c9d4bf" stop-opacity=".22"/><stop offset="1" stop-color="#c9d4bf" stop-opacity="0"/></radialGradient>'
+        + '<filter id="nBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>'
+        + '<filter id="nSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>'
+        + '</defs>';
+      // bokeh backdrop
+      s += '<g class="net-bokeh" filter="url(#nBlur)">';
+      for (let i = 0; i < (small ? 22 : 40); i++) {
+        const x = rnd() * W, y = rnd() * H, r = 2 + rnd() * (small ? 7 : 11), warm = rnd() < .3;
+        s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="${warm ? '#f58358' : '#c9d4bf'}" opacity="${(.05 + rnd() * .14).toFixed(2)}"/>`;
       }
+      s += '</g>';
+      s += `<circle cx="${cx}" cy="${cy}" r="${(R * 1.25).toFixed(1)}" fill="url(#nSage)"/>`;
+      // rings
+      s += `<circle class="net-ring" cx="${cx}" cy="${cy}" r="${(R * 1.14).toFixed(1)}" stroke-dasharray="1 7"/>`;
+      s += `<circle class="net-ring" cx="${cx}" cy="${cy}" r="${R.toFixed(1)}"/>`;
+      s += `<circle class="net-ring warm spin" cx="${cx}" cy="${cy}" r="${(R * 0.68).toFixed(1)}" stroke-dasharray="2 9"/>`;
+      s += `<circle class="net-ring" cx="${cx}" cy="${cy}" r="${(cr * 1.55).toFixed(1)}"/>`;
+      s += `<circle class="net-ring warm spin rev" cx="${cx}" cy="${cy}" r="${(cr * 1.28).toFixed(1)}" stroke-dasharray="14 6 2 6"/>`;
+      // network: spokes, inner web and outer chords
+      s += '<g class="net-lines">';
+      const mid = R * 0.68;
+      for (let k = 0; k < 6; k++) {
+        const [x, y] = P(R - nr, ang(k)), [ix, iy] = P(cr * 1.28, ang(k));
+        s += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}"/>`;
+        const [m1x, m1y] = P(mid, ang(k) + Math.PI / 6), [m2x, m2y] = P(mid, ang(k + 1) - Math.PI / 6);
+        const [ax, ay] = P(R, ang(k)), [bx, by] = P(R, ang(k + 1));
+        s += `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)} L${m1x.toFixed(1)} ${m1y.toFixed(1)}"/>`;
+        s += `<path d="M${bx.toFixed(1)} ${by.toFixed(1)} L${m2x.toFixed(1)} ${m2y.toFixed(1)}"/>`;
+      }
+      s += '</g>';
+      // light travelling inward along each spoke
+      s += '<g class="net-flow">';
+      for (let k = 0; k < 6; k++) {
+        const [x, y] = P(R - nr, ang(k)), [ix, iy] = P(cr * 1.28, ang(k));
+        s += `<line pathLength="100" style="--d:${(k * .55).toFixed(2)}s" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}"/>`;
+      }
+      s += '</g>';
+      // junction sparks
+      s += '<g class="net-sparks">';
+      for (let k = 0; k < 12; k++) {
+        const [x, y] = P(k % 2 ? R * 0.68 : R * 1.14, ang(0) + k * Math.PI / 6 + (k % 2 ? 0 : Math.PI / 12));
+        const warm = k % 3 === 0;
+        s += `<circle class="${warm ? 'w' : ''}" style="--d:${(k * .37).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${warm ? 3.2 : 2.2}"/>`;
+      }
+      s += '</g>';
+      // service nodes
       s += `<g class="hub-orbit" data-cx="${cx}" data-cy="${cy}">`;
       items.forEach(([t], k) => {
-        const a = -Math.PI / 2 + k * Math.PI * 2 / items.length, [x, y] = pos(k);
-        s += `<circle class="hub-dot" cx="${(cx + R * Math.cos(a)).toFixed(1)}" cy="${(cy + R * Math.sin(a)).toFixed(1)}" r="0"/>`;
-        s += `<g class="hub-node" style="--i:${k}" data-k="${k}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}">`;
-        s += `<rect class="hub-pill" x="${(x - 70).toFixed(1)}" y="${(y - ph / 2).toFixed(1)}" width="140" height="${ph}" rx="${ph / 2}"/>`;
-        s += `<circle class="hub-disc" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(ph / 2 - 6).toFixed(1)}"/>`;
-        s += `<g class="hub-ico">${icons[k]}</g>`;
-        s += `<text class="hub-t" x="${x.toFixed(1)}" y="${(y + fs * 0.36).toFixed(1)}" style="font-size:${fs}px">${t}</text>`;
-        s += `</g>`;
+        const [x, y] = P(R, ang(k));
+        const is = nr * 0.95 / 24;
+        s += `<g class="hub-node" data-k="${k}">`;
+        s += `<circle class="hub-halo2" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(nr + 7).toFixed(1)}"/>`;
+        s += `<circle class="hub-c" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${nr}"/>`;
+        s += `<g class="hub-ic" transform="translate(${(x - 12 * is).toFixed(1)} ${(y - 12 * is).toFixed(1)}) scale(${is.toFixed(3)})">${icons[k]}</g>`;
+        const ly = y + nr + 10;
+        s += `<rect class="hub-lblbg" x="${(x - 50).toFixed(1)}" y="${ly.toFixed(1)}" width="100" height="${lblH}" rx="${lblH / 2}"/>`;
+        s += `<text class="hub-lbl" x="${x.toFixed(1)}" y="${(ly + lblH / 2 + fs * .35).toFixed(1)}" text-anchor="middle" style="font-size:${fs}px">${t}</text>`;
+        s += '</g>';
       });
-      s += `</g>`;
-      s += `<g class="hub-core">`;
-      s += `<circle class="hub-halo h1" cx="${cx}" cy="${sunY}" r="${(cr * 1.18).toFixed(1)}"/>`;
-      s += `<circle cx="${cx}" cy="${sunY}" r="${cr.toFixed(1)}" fill="url(#hubSun)"/>`;
-      s += `<text x="${cx}" y="${sunY - 2}" text-anchor="middle" fill="#20120a" style="font-size:${small ? 13 : 17}px;font-weight:700">Din bedrift</text>`;
-      s += `<text x="${cx}" y="${sunY + (small ? 15 : 19)}" text-anchor="middle" fill="#4a2414" style="font-size:${small ? 10.5 : 13}px;font-weight:500">én kontaktperson</text>`;
-      s += `</g>`;
+      s += '</g>';
+      // core
+      s += '<g class="hub-core">';
+      s += `<circle cx="${cx}" cy="${cy}" r="${(cr * 2.6).toFixed(1)}" fill="url(#nGlow)"/>`;
+      s += `<circle class="hub-halo h1" cx="${cx}" cy="${cy}" r="${(cr * 1.1).toFixed(1)}"/>`;
+      s += `<circle cx="${cx}" cy="${cy}" r="${cr.toFixed(1)}" fill="url(#nCore)"/>`;
+      s += `<circle cx="${cx}" cy="${cy}" r="${(cr * .82).toFixed(1)}" fill="none" stroke="rgb(255 255 255 / .35)" stroke-width="1"/>`;
+      s += `<text x="${cx}" y="${cy - 1}" text-anchor="middle" fill="#20120a" style="font-size:${small ? 11.5 : 15}px;font-weight:700">Din bedrift</text>`;
+      s += `<text x="${cx}" y="${cy + (small ? 13 : 17)}" text-anchor="middle" fill="#4a2414" style="font-size:${small ? 9 : 11.5}px;font-weight:500">én kontaktperson</text>`;
+      s += '</g>';
       hub.querySelector('svg').innerHTML = s;
       window.respirareI18n?.apply(hub);
       fitPills();

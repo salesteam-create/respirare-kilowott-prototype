@@ -100,5 +100,29 @@ body.menu-open{overflow:hidden}
 #hub .hub-halo.h2{display:none}
 #hub .hub-dot{display:none}
 @media(prefers-reduced-motion:reduce){#hub .hub-node.lit .hub-pill{filter:none}}
-@media(max-width:599px){.hub{aspect-ratio:auto!important;height:330px}}
-@media(max-width:360px){.hub{height:310px}}
+
+/* ================= "one partner": glowing network hub ================= */
+.hub{height:auto!important;aspect-ratio:1/1;max-width:620px}
+@media(max-width:599px){.hub{aspect-ratio:1/1.08!important}}
+#hub .net-ring{fill:none;stroke:rgb(243 239 231 / .13);stroke-width:1}
+#hub .net-ring.warm{stroke:rgb(245 131 88 / .38)}
+#hub .net-ring.spin{transform-box:view-box;transform-origin:center;animation:net-spin 60s linear infinite}
+#hub .net-ring.spin.rev{animation-duration:38s;animation-direction:reverse}
+@keyframes net-spin{to{rotate:360deg}}
+#hub .net-lines line,#hub .net-lines path{stroke:rgb(201 212 191 / .22);stroke-width:1;fill:none}
+#hub .net-flow line{stroke:#f9a888;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:7 93;stroke-dashoffset:100;filter:url(#nSoft);animation:net-flow 3.3s cubic-bezier(.45,0,.55,1) var(--d) infinite}
+@keyframes net-flow{0%{stroke-dashoffset:100;opacity:0}10%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+#hub .net-sparks circle{fill:#c9d4bf;opacity:.5;animation:net-twinkle 3.6s ease-in-out var(--d) infinite}
+#hub .net-sparks circle.w{fill:#f7a27f;filter:drop-shadow(0 0 5px #f58358)}
+@keyframes net-twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+#hub .hub-c{fill:#262b23;stroke:rgb(201 212 191 / .45);stroke-width:1.3;transition:fill .6s,stroke .6s}
+#hub .hub-halo2{fill:none;stroke:rgb(201 212 191 / .14);stroke-width:1;transition:stroke .6s}
+#hub .hub-ic{fill:none;stroke:#e9e3d9;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .6s}
+#hub .hub-lblbg{fill:rgb(20 22 18 / .75);stroke:rgb(243 239 231 / .1);transition:stroke .6s}
+#hub .hub-lbl{fill:#f3efe7;font-family:'Google Sans',system-ui,sans-serif;font-weight:500}
+#hub .hub-node.lit .hub-c{fill:#f58358;stroke:#fbbfa8}
+#hub .hub-node.lit .hub-ic{stroke:#20120a}
+#hub .hub-node.lit .hub-halo2{stroke:rgb(245 131 88 / .6)}
+#hub .hub-node.lit .hub-lblbg{stroke:#f58358}
+#hub .hub-node.lit .hub-c{filter:drop-shadow(0 0 14px rgb(245 131 88 / .8))}
+@media(prefers-reduced-motion:reduce){#hub .net-ring.spin,#hub .net-flow line,#hub .net-sparks circle{animation:none}#hub .net-flow line{opacity:0}}
