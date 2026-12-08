@@ -69,3 +69,21 @@ b,strong,.btn,.eco-core b,.eco-tag,.eco-person b,.why b,.ccard b,.person b,.hz-p
   .cine .pring-stage{margin:clamp(40px,8vw,64px) 0 0!important}
 }
 .cine .cine-title{translate:none!important}
+
+/* ================= alignment: one left edge for every section ================= */
+:root{--edge:calc(max(5vw,16px) + max(0px,(100vw - 2 * max(5vw,16px) - 1240px) / 2))}
+@media(min-width:900px){
+  .hz-head{left:var(--edge)!important}
+  .hz-bar{padding-left:var(--edge)!important;padding-right:var(--edge)!important}
+}
+/* quote heading: the stopwatch follows the heading, so the heading lines up with its label */
+.q-head{flex-direction:row-reverse;justify-content:flex-end}
+/* homepage-only trust bar layout (badge + ribbon); other pages keep the full-width ribbon */
+.clients .wrap:not(:has(.clients-ms)){grid-template-columns:minmax(0,1fr)!important}
+.clients .wrap:not(:has(.clients-ms))>.logos{grid-column:1 / -1!important}
+/* very large screens: photo starts after the text column so the two never overlap */
+@media(min-width:1600px){
+  .hz-bg{left:calc(var(--edge) + 600px)!important;width:calc(100% - var(--edge) - 600px)!important}
+  .hz-wash{background:linear-gradient(90deg,var(--bg) 0%,var(--bg) calc(var(--edge) + 600px),color-mix(in srgb,var(--bg) 40%,transparent) calc(var(--edge) + 700px),transparent calc(var(--edge) + 820px)),linear-gradient(180deg,color-mix(in srgb,var(--bg) 35%,transparent),transparent 22%)!important}
+  .hz-caps{max-width:540px}
+}
