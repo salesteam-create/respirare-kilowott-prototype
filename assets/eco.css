@@ -150,3 +150,50 @@ html.motion .hz-cap{transition:opacity .9s ease calc(1.1s + var(--i) * .08s),tra
   .hz-cap{margin-right:0;border-bottom:1px solid var(--line)!important}
 }
 .hz-head{z-index:7}
+
+/* ================= ecosystem v2: flat, calm, services visibly connected ================= */
+.eco-3d{transform:none!important;max-width:560px}
+.eco-svg .eco-ring{fill:none;stroke:rgb(243 239 231 / .22);stroke-width:1.2}
+.eco-spoke{stroke:rgb(243 239 231 / .1)!important;stroke-width:1!important;stroke-dasharray:3 5}
+.eco-spoke.on{stroke:var(--cap)!important;stroke-opacity:.55;stroke-dasharray:none}
+.eco-link{stroke:rgb(243 239 231 / .07);stroke-width:1;stroke-dasharray:100;stroke-dashoffset:0;transition:stroke .5s ease,stroke-width .3s ease}
+.eco-link.on{stroke:var(--cap);stroke-opacity:.75;stroke-width:1.4;animation:eco-draw 1s cubic-bezier(.22,.61,.36,1) both}
+.eco-link.hot{stroke-opacity:1;stroke-width:2.4}
+@keyframes eco-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.eco-core{width:24%;background:#2c3229!important;color:#f3efe7!important;border:1px solid rgb(243 239 231 / .28);box-shadow:none!important;transform:none!important}
+.eco-core b{font-weight:500!important;letter-spacing:-.01em}
+.eco-core span{color:rgb(243 239 231 / .65)}
+.eco-node{transform:none!important;gap:10px}
+.eco-orb{width:clamp(50px,5.4vw,64px)!important;background:#262b23!important;border:1px solid rgb(243 239 231 / .3)!important;box-shadow:none!important;transform:none!important;transition:border-color .4s,background .4s}
+.eco-orb svg{stroke:#e9e3d9!important;stroke-width:1.5!important;width:40%!important;height:40%!important}
+.eco-name{background:none!important;border:0!important;padding:0 0 4px!important;color:rgb(243 239 231 / .78)!important;font-size:14.5px;border-bottom:1.5px solid transparent!important;transition:color .4s,border-color .4s}
+.eco-node:hover .eco-orb{border-color:rgb(243 239 231 / .6)!important;transform:none!important}
+.eco-node:hover .eco-name{color:#f7f4ef!important}
+.eco-node[aria-selected=true] .eco-orb{background:#2f352c!important;border-color:var(--cap)!important;box-shadow:0 0 0 6px color-mix(in srgb,var(--cap) 14%,transparent)!important}
+.eco-node[aria-selected=true] .eco-orb svg{stroke:var(--cap)!important}
+.eco-node[aria-selected=true] .eco-name{color:#f7f4ef!important;border-bottom-color:var(--cap)!important}
+.eco-node.linked .eco-orb{border-color:rgb(243 239 231 / .42)!important}
+
+/* calmer panel to match */
+.eco-tag{background:none!important;color:var(--cap)!important;padding:0!important;gap:8px;font-weight:500!important;letter-spacing:.02em}
+.eco-ico{background:none!important;width:auto;height:auto}
+.eco-body li::before{width:5px!important;height:5px!important}
+.eco-btn{background:#f3efe7!important;color:#1f1d1a!important}
+.eco-btn:hover{background:#fff!important}
+.eco-person img{border-width:1px!important;border-color:rgb(243 239 231 / .4)!important}
+.eco-photo::after{background:linear-gradient(180deg,transparent 45%,#232820)!important}
+
+/* "connects with" */
+.eco-links{margin-top:22px;padding-top:18px;border-top:1px solid rgb(243 239 231 / .1)}
+.eco-links-h{display:block;font-size:13px;letter-spacing:.02em;color:#c9d4bf;margin-bottom:10px}
+.eco-links ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+.eco-links li{display:flex!important;gap:10px;align-items:flex-start;padding:8px 6px;margin:0 -6px;border-radius:8px;transition:background .3s;cursor:default}
+.eco-links li::before{display:none!important}
+.eco-links li:hover{background:rgb(243 239 231 / .05)}
+.eco-li-ico svg{width:16px;height:16px;fill:none;stroke:var(--cap);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.eco-links b{display:block;font-size:14px;color:#f3efe7}
+.eco-links li span:last-child{font-size:13.5px;line-height:1.45;color:rgb(243 239 231 / .66)}
+@media(max-width:599px){.eco-links ul{grid-template-columns:minmax(0,1fr)}.eco-name{font-size:12.5px}.eco-orb{width:44px!important}.eco-core{width:28%}}
+@media(prefers-reduced-motion:reduce){.eco-link.on{animation:none}}
+.eco-name{background:#2f352c!important;padding:2px 8px 4px!important;border-radius:4px}
+.eco-node[aria-selected=true] .eco-name{border-radius:4px 4px 0 0}

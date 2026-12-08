@@ -15,7 +15,8 @@
     tabs.forEach((t, i) => { const on = i === cur; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
     panels.forEach((p, i) => { p.hidden = i !== cur; });
     spokes.forEach((l, i) => l.classList.toggle('on', i === cur));
-    flows.forEach((l, i) => l.classList.toggle('on', i === cur));
+    eco.querySelectorAll('.eco-link').forEach(l => { l.classList.remove('hot'); l.classList.toggle('on', +l.dataset.a === cur || +l.dataset.b === cur); });
+    tabs.forEach((t, i) => t.classList.toggle('linked', i !== cur));
     stage.style.setProperty('--cap', color); eco.style.setProperty('--cap', color);
     window.respirareI18n?.apply(panels[cur]);
     document.querySelectorAll('.hz-cap').forEach(a => a.setAttribute('aria-current', +a.dataset.cap === cur ? 'true' : 'false'));
@@ -48,7 +49,7 @@
   document.querySelectorAll('.hz-cap').forEach(a => a.addEventListener('click', () => { stop(); select(+a.dataset.cap); }));
 
   // 3D tilt following the pointer
-  if (fine && !reduce && tilt) {
+  if (false) {
     stage.addEventListener('pointermove', e => {
       const r = stage.getBoundingClientRect();
       tilt.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 14 + 'deg');
@@ -66,5 +67,9 @@
     const loop = () => { mx += (tx - mx) * .07; my += (ty - my) * .07; caps.style.setProperty('--mx', mx.toFixed(4)); caps.style.setProperty('--my', my.toFixed(4)); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
   }
+  eco.querySelectorAll('.eco-links li').forEach(li => {
+    const on = v => eco.querySelectorAll('.eco-link').forEach(l => { const a = +l.dataset.a, b = +l.dataset.b, j = +li.dataset.to; if ((a === cur && b === j) || (b === cur && a === j)) l.classList.toggle('hot', v); });
+    li.addEventListener('pointerenter', () => on(true)); li.addEventListener('pointerleave', () => on(false));
+  });
   select(0);
 })();
