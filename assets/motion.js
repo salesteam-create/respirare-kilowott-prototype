@@ -207,7 +207,8 @@
     const proxies = new Map();
     $$('[data-r], #hub').forEach(el => {
       if (el.getAttribute('data-r') === 'mask' && el.parentElement) {
-        const host = el.parentElement;
+        let host = el.parentElement;
+        while (host.parentElement && getComputedStyle(host).display === 'contents') host = host.parentElement;
         if (!proxies.has(host)) proxies.set(host, []);
         proxies.get(host).push(el);
       } else io.observe(el);
