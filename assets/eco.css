@@ -118,3 +118,4 @@ html.motion .hz-cap{transition:opacity .8s ease calc(1.2s + var(--i) * .1s),scal
   .hz-cap-o{width:26px;height:26px}
 }
 @media(prefers-reduced-motion:reduce){.eco-ring.spin,.eco-flow,.hz-cap{animation:none!important}.eco-flow{opacity:0}.eco-3d{transform:none}.hz-cap{transform:none}}
+@media(pointer:coarse),(max-width:899px){.hz-cap{min-height:44px}}
