@@ -82,3 +82,23 @@ body.menu-open{overflow:hidden}
 /* the video without the motion wrapper (reduced motion) */
 @media(max-width:980px){.svc.feature>video{min-height:0;height:auto;aspect-ratio:16/10}}
 @media(max-width:599px){.svc.feature>video{aspect-ratio:4/3}}
+
+/* ================= "one partner": clean chips, still ring, one service lit at a time ================= */
+#hub .hub-ring{fill:none;stroke:rgb(243 239 231 / .14);stroke-width:1}
+#hub .hub-ring.inner{stroke:rgb(245 131 88 / .22);stroke-dasharray:2 6;stroke-linecap:round}
+#hub .hub-node{animation:none!important;scale:1;transition:none}
+#hub .hub-pill{fill:rgb(243 239 231 / .06);stroke:rgb(243 239 231 / .16);stroke-width:1;transition:fill .7s ease,stroke .7s ease}
+#hub .hub-disc{fill:rgb(243 239 231 / .1);stroke:none;transition:fill .7s ease}
+#hub .hub-ico{fill:none;stroke:#f3efe7;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .7s ease}
+#hub .hub-t{fill:#f3efe7;font-family:'Google Sans',system-ui,sans-serif;font-weight:500;transition:fill .7s ease}
+#hub .hub-node.lit .hub-pill{fill:#f58358;stroke:#f58358}
+#hub .hub-node.lit .hub-disc{fill:rgb(32 18 10 / .14)}
+#hub .hub-node.lit .hub-ico{stroke:#20120a}
+#hub .hub-node.lit .hub-t{fill:#20120a}
+#hub .hub-node.lit .hub-pill{filter:drop-shadow(0 10px 22px rgb(245 131 88 / .45))}
+#hub .hub-halo.h1{stroke:#f58358;stroke-opacity:.5;fill:none;animation:hub-breathe 5s ease-out infinite}
+#hub .hub-halo.h2{display:none}
+#hub .hub-dot{display:none}
+@media(prefers-reduced-motion:reduce){#hub .hub-node.lit .hub-pill{filter:none}}
+@media(max-width:599px){.hub{aspect-ratio:auto!important;height:330px}}
+@media(max-width:360px){.hub{height:310px}}

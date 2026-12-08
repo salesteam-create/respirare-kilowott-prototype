@@ -370,7 +370,7 @@
     let ctx = 0;
     if (hubEl || cine) {
       const start = performance.now();
-      const ORBIT = 140;      // seconds per orbit of the services
+      const ORBIT = Infinity; // services stay still
       const TICK = 0.5;       // seconds per tick of the hand (60 ticks = 30 s per turn)
       const ease = f => 1 - Math.pow(1 - Math.min(1, f / 0.28), 3);
       const clockFrame = now => {
@@ -390,7 +390,7 @@
               n.style.rotate = (-a).toFixed(3) + 'deg';
               const na = ((+n.dataset.a + 90 + a) % 360 + 360) % 360;
               const d = Math.abs(((na - h + 540) % 360) - 180);
-              n.classList.toggle('lit', d < 15);
+              n.classList.toggle('lit', Math.floor(t / 2.4) % 6 === +n.dataset.k);
             });
           }
         }

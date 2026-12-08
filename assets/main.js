@@ -105,57 +105,61 @@
       '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.7-3.4 3-5.3 6-5.3s5.3 1.9 6 5.3"/><path d="M16 5a3 3 0 010 6M18 14c1.8.6 2.8 2.3 3.2 4.8"/>',
       '<rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>'
     ];
-    // labels sit in pills under each disc; widths follow the (possibly translated) text
-    const fitPills = () => hub.querySelectorAll('.hub-node').forEach(g => {
-      const ts = [...g.querySelectorAll('text')], rect = g.querySelector('.hub-pill');
-      if (!rect || !ts.length) return;
-      const w = Math.max(...ts.map(t => t.getComputedTextLength())) + 26;
-      rect.setAttribute('width', w.toFixed(1)); rect.setAttribute('x', (+rect.dataset.cx - w / 2).toFixed(1));
-    });
+    let geo = null;
+    // each chip = rounded pill with an icon disc and one label; widths follow the (possibly translated) text
+    const fitPills = () => {
+      if (!geo) return;
+      hub.querySelectorAll('.hub-node').forEach(g => {
+        const t = g.querySelector('.hub-t'), rect = g.querySelector('.hub-pill'), disc = g.querySelector('.hub-disc'), ico = g.querySelector('.hub-ico');
+        if (!t || !rect) return;
+        const w = geo.fixed ? geo.maxW : Math.min(geo.maxW, t.getComputedTextLength() + geo.ph + 22);
+        const x = +g.dataset.x - w / 2, y = +g.dataset.y - geo.ph / 2;
+        rect.setAttribute('x', x.toFixed(1)); rect.setAttribute('y', y.toFixed(1)); rect.setAttribute('width', w.toFixed(1));
+        const icx = x + geo.ph / 2, icy = +g.dataset.y;
+        disc.setAttribute('cx', icx.toFixed(1)); disc.setAttribute('cy', icy.toFixed(1));
+        ico.setAttribute('transform', `translate(${(icx - geo.is * 12).toFixed(1)} ${(icy - geo.is * 12).toFixed(1)}) scale(${geo.is.toFixed(3)})`);
+        t.setAttribute('x', (x + geo.ph + 4).toFixed(1));
+      });
+    };
     const draw = () => {
       const W = hub.clientWidth, H = hub.clientHeight, cx = W / 2, cy = H / 2;
-      const small = W < 420, m = Math.min(W, H);
-      const rd = Math.max(22, m * 0.052);                 // icon disc radius
-      const ph = small ? 26 : 44;                          // pill height
-      const R = Math.min(m / 2 - rd - ph - 14, W / 2 - (small ? 58 : 92));
-      const cr = small ? m * 0.1 : Math.max(44, m * 0.125);                  // centre sun radius
-      let s = '<defs><radialGradient id="hubSun" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f9a888"/><stop offset=".6" stop-color="#f58358"/><stop offset="1" stop-color="#d9653c"/></radialGradient>'
-        + '<radialGradient id="hubGlow"><stop offset="0" stop-color="#f58358" stop-opacity=".35"/><stop offset="1" stop-color="#f58358" stop-opacity="0"/></radialGradient></defs>';
-      s += `<circle cx="${cx}" cy="${cy}" r="${(cr * 2.6).toFixed(1)}" fill="url(#hubGlow)"/>`;
-      s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgb(243 239 231 / .16)" stroke-dasharray="2 7" stroke-linecap="round"/>`;
-      const pts = items.map((it, k) => { const a = -Math.PI / 2 + k * Math.PI * 2 / items.length; return [cx + R * Math.cos(a), cy + R * Math.sin(a), it]; });
-      // clock dial between the sun and the orbit
-      const t1 = R - rd - 12;
-      let ticks = '';
-      for (let k = 0; k < 60; k++) {
-        const ang = k * Math.PI / 30, major = k % 5 === 0;
-        const r0 = major ? t1 - 12 : t1 - 6;
-        ticks += `<line x1="${(cx + r0 * Math.cos(ang)).toFixed(1)}" y1="${(cy + r0 * Math.sin(ang)).toFixed(1)}" x2="${(cx + t1 * Math.cos(ang)).toFixed(1)}" y2="${(cy + t1 * Math.sin(ang)).toFixed(1)}" stroke="rgb(243 239 231 / ${major ? .42 : .14})" stroke-width="${major ? 1.8 : 1}" stroke-linecap="round"/>`;
+      const small = W < 440, m = Math.min(W, H);
+      const ph = small ? 40 : 50;                        // chip height
+      const fs = small ? 12.5 : 15;                      // label size
+      const estW = 15 * fs * 0.56 + ph + 22;             // widest label ("ERP og systemer")
+      const R = Math.max(small ? 100 : 150, Math.min((W / 2 - estW / 2 - 4) / 0.866, H / 2 - ph / 2 - 6));
+      const cr = W < 440 ? Math.min(54, W * 0.15) : Math.max(42, Math.min(R * 0.46, m * 0.15));
+      geo = { ph, maxW: (W / 2 - 0.866 * R - 4) * 2, is: (ph * 0.36) / 24 };
+      let s = '<defs><radialGradient id="hubSun" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#fab49a"/><stop offset=".55" stop-color="#f58358"/><stop offset="1" stop-color="#dc6a42"/></radialGradient>'
+        + '<radialGradient id="hubGlow"><stop offset="0" stop-color="#f58358" stop-opacity=".22"/><stop offset="1" stop-color="#f58358" stop-opacity="0"/></radialGradient></defs>';
+      // phones: the sun on top, the services in a two-column grid below
+      const stack = W < 440, colW = (W - 10) / 2, sunY = stack ? cr + 14 : cy;
+      if (stack) { geo.maxW = colW - 6; geo.fixed = true; }
+      const pos = k => stack
+        ? [colW / 2 + (k % 2) * (colW + 10), sunY + cr + 40 + Math.floor(k / 2) * (ph + 12)]
+        : [cx + R * Math.cos(-Math.PI / 2 + k * Math.PI / 3), cy + R * Math.sin(-Math.PI / 2 + k * Math.PI / 3)];
+      s += `<circle cx="${cx}" cy="${sunY}" r="${(cr * 2.2).toFixed(1)}" fill="url(#hubGlow)"/>`;
+      if (!stack) {
+        s += `<circle class="hub-ring" cx="${cx}" cy="${cy}" r="${R.toFixed(1)}"/>`;
+        s += `<circle class="hub-ring inner" cx="${cx}" cy="${cy}" r="${(cr + (R - cr) * 0.42).toFixed(1)}"/>`;
       }
-      s += `<g class="hub-dial">${ticks}</g>`;
-      // clock hand
-      const hl = t1 - 16;
-      s += `<g class="hub-hand"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${(cy - hl).toFixed(1)}" stroke="#f58358" stroke-width="2" stroke-linecap="round"/><circle cx="${cx}" cy="${(cy - hl).toFixed(1)}" r="4.5" fill="#f58358"/></g>`;
       s += `<g class="hub-orbit" data-cx="${cx}" data-cy="${cy}">`;
-      pts.forEach(([x, y]) => s += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgb(243 239 231 / .1)" stroke-width="1"/>`);
-      pts.forEach(([x, y, [t, sub]], k) => {
-        const py = y + rd + 8;
-        s += `<g class="hub-node" style="--i:${k}" data-a="${(-90 + k * 360 / items.length)}">`;
-        s += `<circle class="hub-disc" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rd.toFixed(1)}"/>`;
-        const sc = (rd * 1.05 / 24).toFixed(3);
-        s += `<g class="hub-ico" transform="translate(${(x - rd * 0.525).toFixed(1)} ${(y - rd * 0.525).toFixed(1)}) scale(${sc})">${icons[k]}</g>`;
-        s += `<rect class="hub-pill" data-cx="${x.toFixed(1)}" x="${(x - 60).toFixed(1)}" y="${py.toFixed(1)}" width="120" height="${ph}" rx="${ph / 2}"/>`;
-        s += `<text class="hub-t" x="${x.toFixed(1)}" y="${(py + (small ? 17 : 19)).toFixed(1)}" text-anchor="middle">${t}</text>`;
-        if (!small) s += `<text class="hub-s" x="${x.toFixed(1)}" y="${(py + 35).toFixed(1)}" text-anchor="middle">${sub}</text>`;
+      items.forEach(([t], k) => {
+        const a = -Math.PI / 2 + k * Math.PI * 2 / items.length, [x, y] = pos(k);
+        s += `<circle class="hub-dot" cx="${(cx + R * Math.cos(a)).toFixed(1)}" cy="${(cy + R * Math.sin(a)).toFixed(1)}" r="0"/>`;
+        s += `<g class="hub-node" style="--i:${k}" data-k="${k}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}">`;
+        s += `<rect class="hub-pill" x="${(x - 70).toFixed(1)}" y="${(y - ph / 2).toFixed(1)}" width="140" height="${ph}" rx="${ph / 2}"/>`;
+        s += `<circle class="hub-disc" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(ph / 2 - 6).toFixed(1)}"/>`;
+        s += `<g class="hub-ico">${icons[k]}</g>`;
+        s += `<text class="hub-t" x="${x.toFixed(1)}" y="${(y + fs * 0.36).toFixed(1)}" style="font-size:${fs}px">${t}</text>`;
         s += `</g>`;
       });
       s += `</g>`;
-      // the sun: halo rings that breathe, then the core
       s += `<g class="hub-core">`;
-      s += `<circle class="hub-halo h1" cx="${cx}" cy="${cy}" r="${(cr * 1.22).toFixed(1)}"/><circle class="hub-halo h2" cx="${cx}" cy="${cy}" r="${(cr * 1.45).toFixed(1)}"/>`;
-      s += `<circle cx="${cx}" cy="${cy}" r="${cr.toFixed(1)}" fill="url(#hubSun)"/>`;
-      s += `<text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="#20120a" style="font-size:${small ? 11.5 : 16}px;font-weight:700">Din bedrift</text>`;
-      s += `<text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#3a1d0c" style="font-size:${small ? 9.5 : 13}px;font-weight:500">én kontaktperson</text>`;
+      s += `<circle class="hub-halo h1" cx="${cx}" cy="${sunY}" r="${(cr * 1.18).toFixed(1)}"/>`;
+      s += `<circle cx="${cx}" cy="${sunY}" r="${cr.toFixed(1)}" fill="url(#hubSun)"/>`;
+      s += `<text x="${cx}" y="${sunY - 2}" text-anchor="middle" fill="#20120a" style="font-size:${small ? 13 : 17}px;font-weight:700">Din bedrift</text>`;
+      s += `<text x="${cx}" y="${sunY + (small ? 15 : 19)}" text-anchor="middle" fill="#4a2414" style="font-size:${small ? 10.5 : 13}px;font-weight:500">én kontaktperson</text>`;
       s += `</g>`;
       hub.querySelector('svg').innerHTML = s;
       window.respirareI18n?.apply(hub);
