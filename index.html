@@ -10,10 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=202612080546">
-<link rel="stylesheet" href="assets/motion.css?v=202612080546">
-<link rel="stylesheet" href="assets/hz.css?v=202612080546">
-<link rel="stylesheet" href="assets/responsive.css?v=202612080546">
+<link rel="stylesheet" href="assets/styles.css?v=202612080611">
+<link rel="stylesheet" href="assets/motion.css?v=202612080611">
+<link rel="stylesheet" href="assets/hz.css?v=202612080611">
+<link rel="stylesheet" href="assets/responsive.css?v=202612080611">
+<link rel="stylesheet" href="assets/eco.css?v=202612080611">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('motion');setTimeout(function(){document.documentElement.classList.add('loaded')},4000)}</script>
 </head>
 <body>
@@ -25,7 +26,7 @@
     <a class="logo" href="#" aria-label="Respirare, til forsiden"><img class="logo-l" src="assets/logo.svg" alt="Respirare" width="158" height="44"><img class="logo-d" src="assets/logo-light.svg" alt="" aria-hidden="true" width="158" height="44">
     </a>
     <nav class="nav" aria-label="Hovedmeny">
-      <a href="#tjenester">Tjenester</a>
+      <a href="#okosystem">Tjenester</a>
       <a href="regnskap.html">Regnskap</a>
       <a href="#priser">Priser</a>
       <a href="#om-oss">Om oss</a>
@@ -37,7 +38,7 @@
     <button class="menu-btn" aria-label="Meny" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <nav class="mnav" aria-label="Mobilmeny">
-    <a href="#tjenester">Tjenester</a><a href="regnskap.html">Regnskap</a><a href="#priser">Priser</a><a href="#om-oss">Om oss</a><a href="#kontakt">Kontakt</a>
+    <a href="#okosystem">Tjenester</a><a href="regnskap.html">Regnskap</a><a href="#priser">Priser</a><a href="#om-oss">Om oss</a><a href="#kontakt">Kontakt</a>
     <a class="btn btn-act" href="#tilbud">Få fastpristilbud</a>
     <a class="btn btn-ghost mnav-tel" href="tel:+4746929222">Ring 46 92 92 22</a>
   </nav>
@@ -53,16 +54,105 @@
       <div class="hz-head">
         <span class="hz-kicker">Autoriserte regnskapsførere i Kristiansand og Stavanger</span>
         <h1 class="hz-title"><span class="w w1">Pust ut.</span> <span class="hz-l2"><span class="w w2">Vi tar oss av</span> <span class="w w3">tallene.</span></span></h1>
+        <nav class="hz-caps" aria-label="Fagområder"><a class="hz-cap" href="#okosystem" data-cap="0" style="--cap:#f58358;--i:0"><span class="hz-cap-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></span>Regnskap</a><a class="hz-cap" href="#okosystem" data-cap="1" style="--cap:#9db58f;--i:1"><span class="hz-cap-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V5M16 20v-7M21 20H3"/></svg></span>Rådgivning</a><a class="hz-cap" href="#okosystem" data-cap="2" style="--cap:#8fb0c9;--i:2"><span class="hz-cap-o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7.5 9l2.5 2-2.5 2M12.5 13h4"/></svg></span>Teknologi</a><a class="hz-cap" href="#okosystem" data-cap="3" style="--cap:#e6bd62;--i:3"><span class="hz-cap-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg></span>KI</a><a class="hz-cap" href="#okosystem" data-cap="4" style="--cap:#d79a92;--i:4"><span class="hz-cap-o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.7-3.4 3-5.3 6-5.3s5.3 1.9 6 5.3"/><path d="M16 5a3 3 0 010 6M18 14c1.8.6 2.8 2.3 3.2 4.8"/></svg></span>HR og HMS</a></nav>
       </div>
       <div class="hz-fg" aria-hidden="true"></div>
       <div class="hz-fade" aria-hidden="true"></div>
     </div>
     <div class="hz-bar">
-      <p class="hz-lead">Vi fører regnskapet, kjører lønnen og leverer årsoppgjøret til fast månedspris. Du får én fast kontaktperson, og rådgivere innen økonomi, HR og ERP i samme hus når bedriften vokser.</p>
+      <p class="hz-lead">Regnskap, rådgivning, teknologi, KI og HR samlet hos én partner. Fast månedspris, én fast kontaktperson og et team på over 40 rådgivere som vokser med bedriften din.</p>
       <a class="hz-tile" href="#tilbud"><span>Få fastpristilbud</span><span class="arr" aria-hidden="true">→</span></a>
       <div class="hz-side">
         <div class="hz-people"><span class="avs" aria-hidden="true"><img src="assets/img/team/p35.jpg" alt=""><img src="assets/img/team/p37.jpg" alt=""><img src="assets/img/team/p20.jpg" alt=""><img src="assets/img/team/p25.jpg" alt=""></span><span><b>40+ rådgivere</b>Regnskap, CFO, HR, ERP og IT</span></div>
         <a class="btn btn-ghost" href="#kontakt">Book gratis samtale</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clients" aria-label="Kunder"><div class="wrap"><img class="clients-ms" src="assets/img/logos/microsoft-partner.png" alt="Microsoft Partner" width="124" height="32"><span>Bedrifter som har valgt Respirare</span><div class="logos"><img src="assets/img/logos/logo-meed.png" alt="Meed" loading="lazy"><img src="assets/img/logos/logo-metallteknikk.png" alt="Metallteknikk" loading="lazy"><img src="assets/img/logos/logo-novenco.png" alt="Novenco" loading="lazy"><img src="assets/img/logos/logo-nse-gruppen.png" alt="NSE Gruppen" loading="lazy"><img src="assets/img/logos/logo-seabrokers-chartering.png" alt="Seabrokers Chartering" loading="lazy"><img src="assets/img/logos/logo-byggpartnere.png" alt="Byggpartnere" loading="lazy"><img src="assets/img/logos/logo-altiskog.png" alt="AltiSkog" loading="lazy"><img src="assets/img/logos/logo-a-salong.png" alt="A-Salong" loading="lazy"><img src="assets/img/logos/logo-itreon.png" alt="Itreon" loading="lazy"></div></div></section>
+
+<!-- ECOSYSTEM -->
+<section class="band dark eco" id="okosystem">
+  <div class="wrap">
+    <div class="eco-head">
+      <div>
+        <span class="kicker">Ett økosystem</span>
+        <h2>Fem fagområder. Én partner.</h2>
+      </div>
+      <div>
+        <p class="lead">Regnskapet er fundamentet. Rundt det bygger vi rådgivning, teknologi, KI og HR, med folk som kjenner bedriften din og hverandre. Velg et område og se hvordan det henger sammen.</p>
+        <ul class="eco-proof"><li>Fast pris, ingen overraskelser</li><li>Én fast kontaktperson</li><li>Kontorer i Kristiansand, Sandnes og Mandal</li></ul>
+      </div>
+    </div>
+    <div class="eco-grid">
+      <div class="eco-stage" style="--cap:#f58358">
+        <div class="eco-3d">
+          <svg class="eco-svg" viewBox="0 0 600 600" aria-hidden="true">
+            <defs><radialGradient id="ecoGlow"><stop offset="0" stop-color="currentColor" stop-opacity=".38"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
+            <circle class="eco-glow" cx="300" cy="300" r="210" fill="url(#ecoGlow)"/>
+            <circle class="eco-ring" cx="300" cy="300" r="266" stroke-dasharray="1 8"/>
+            <circle class="eco-ring" cx="300" cy="300" r="222"/>
+            <circle class="eco-ring tint spin" cx="300" cy="300" r="150" stroke-dasharray="2 10"/>
+            <circle class="eco-ring tint spin rev" cx="300" cy="300" r="104" stroke-dasharray="18 8 2 8"/>
+            <path class="eco-web" d="M300.0 78.0 Q367.6 207.0 511.1 231.4"/><path class="eco-web" d="M511.1 231.4 Q409.3 335.5 430.5 479.6"/><path class="eco-web" d="M430.5 479.6 Q300.0 414.9 169.5 479.6"/><path class="eco-web" d="M169.5 479.6 Q190.7 335.5 88.9 231.4"/><path class="eco-web" d="M88.9 231.4 Q232.4 207.0 300.0 78.0"/><line class="eco-spoke" data-k="0" x1="300" y1="300" x2="300.0" y2="78.0"/><line class="eco-spoke" data-k="1" x1="300" y1="300" x2="511.1" y2="231.4"/><line class="eco-spoke" data-k="2" x1="300" y1="300" x2="430.5" y2="479.6"/><line class="eco-spoke" data-k="3" x1="300" y1="300" x2="169.5" y2="479.6"/><line class="eco-spoke" data-k="4" x1="300" y1="300" x2="88.9" y2="231.4"/><line class="eco-flow" data-k="0" pathLength="100" style="--d:0.0s" x1="300.0" y1="78.0" x2="300" y2="300"/><line class="eco-flow" data-k="1" pathLength="100" style="--d:0.6s" x1="511.1" y1="231.4" x2="300" y2="300"/><line class="eco-flow" data-k="2" pathLength="100" style="--d:1.2s" x1="430.5" y1="479.6" x2="300" y2="300"/><line class="eco-flow" data-k="3" pathLength="100" style="--d:1.8s" x1="169.5" y1="479.6" x2="300" y2="300"/><line class="eco-flow" data-k="4" pathLength="100" style="--d:2.4s" x1="88.9" y1="231.4" x2="300" y2="300"/>
+          </svg>
+          <div class="eco-core"><b>Din bedrift</b><span>én partner</span></div>
+          <div class="eco-nodes" role="tablist" aria-label="Fagområder"><button type="button" class="eco-node" role="tab" id="eco-tab-0" aria-controls="eco-panel-0" aria-selected="true" data-k="0" style="--cap:#f58358;--x:50.000%;--y:13.000%;--z:40px"><span class="eco-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></span><span class="eco-name">Regnskap</span></button><button type="button" class="eco-node" role="tab" id="eco-tab-1" aria-controls="eco-panel-1" aria-selected="false" data-k="1" style="--cap:#9db58f;--x:85.189%;--y:38.566%;--z:70px"><span class="eco-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V5M16 20v-7M21 20H3"/></svg></span><span class="eco-name">Rådgivning</span></button><button type="button" class="eco-node" role="tab" id="eco-tab-2" aria-controls="eco-panel-2" aria-selected="false" data-k="2" style="--cap:#8fb0c9;--x:71.748%;--y:79.934%;--z:40px"><span class="eco-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7.5 9l2.5 2-2.5 2M12.5 13h4"/></svg></span><span class="eco-name">Teknologi</span></button><button type="button" class="eco-node" role="tab" id="eco-tab-3" aria-controls="eco-panel-3" aria-selected="false" data-k="3" style="--cap:#e6bd62;--x:28.252%;--y:79.934%;--z:70px"><span class="eco-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg></span><span class="eco-name">KI</span></button><button type="button" class="eco-node" role="tab" id="eco-tab-4" aria-controls="eco-panel-4" aria-selected="false" data-k="4" style="--cap:#d79a92;--x:14.811%;--y:38.566%;--z:40px"><span class="eco-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.7-3.4 3-5.3 6-5.3s5.3 1.9 6 5.3"/><path d="M16 5a3 3 0 010 6M18 14c1.8.6 2.8 2.3 3.2 4.8"/></svg></span><span class="eco-name">HR og HMS</span></button></div>
+        </div>
+      </div>
+      <div class="eco-panels">
+        <article class="eco-panel" role="tabpanel" id="eco-panel-0" aria-labelledby="eco-tab-0" style="--cap:#f58358;--capink:#20120a">
+          <figure class="eco-photo"><img src="assets/img/team/team-stavanger.jpg" alt="Teamet i Respirare Accounting Stavanger samlet i den gule sofaen" loading="lazy"><figcaption><span class="eco-num">01</span><span class="eco-of">/05</span></figcaption></figure>
+          <div class="eco-body">
+            <span class="eco-tag"><span class="eco-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></span>Regnskap</span>
+            <h3>Regnskap og lønn</h3>
+            <p>Autoriserte regnskapskontorer som holder orden på tallene, leverer frister i tide og forteller deg hva tallene betyr.</p>
+            <ul><li>Løpende bokføring og avstemming</li><li>Lønn, A-melding og feriepenger</li><li>MVA, årsoppgjør og skattemelding</li><li>Din eksterne økonomiavdeling</li></ul>
+            <div class="eco-person"><img src="assets/img/team/p06.jpg" alt="Lynn Anette Damsgaard Telstø" loading="lazy"><span><b>Lynn Anette Damsgaard Telstø</b>Daglig leder, Respirare Accounting Kristiansand</span></div>
+            <div class="eco-ctas"><a class="btn eco-btn" href="#tilbud" data-topic="Regnskap">Få fastpristilbud <span class="arr">→</span></a><a class="link" href="regnskap.html">Les mer om regnskap →</a></div>
+          </div>
+        </article><article class="eco-panel" role="tabpanel" id="eco-panel-1" aria-labelledby="eco-tab-1" style="--cap:#9db58f;--capink:#141a12" hidden>
+          <figure class="eco-photo"><img src="assets/img/team/team-kristiansand.jpg" alt="To kolleger i Respirare Accounting Kristiansand i arbeidsmøte på Tangen" loading="lazy"><figcaption><span class="eco-num">02</span><span class="eco-of">/05</span></figcaption></figure>
+          <div class="eco-body">
+            <span class="eco-tag"><span class="eco-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V5M16 20v-7M21 20H3"/></svg></span>Rådgivning</span>
+            <h3>Økonomistyring og CFO</h3>
+            <p>Erfaren økonomiledelse når du trenger det, fra budsjett og likviditet til strategisk sparring for ledelse og styre.</p>
+            <ul><li>CFO til leie og interimledelse</li><li>Budsjett, prognoser og likviditet</li><li>Rapportering til styre og bank</li><li>Strategi og virksomhetsutvikling</li></ul>
+            <div class="eco-person"><img src="assets/img/team/p02.jpg" alt="Arnstein Sunde" loading="lazy"><span><b>Arnstein Sunde</b>Daglig leder, CFO Partner</span></div>
+            <div class="eco-ctas"><a class="btn eco-btn" href="#kontakt" data-topic="CFO">Book en prat med en CFO <span class="arr">→</span></a></div>
+          </div>
+        </article><article class="eco-panel" role="tabpanel" id="eco-panel-2" aria-labelledby="eco-tab-2" style="--cap:#8fb0c9;--capink:#0f1820" hidden>
+          <figure class="eco-photo"><img src="assets/img/team/colleagues-pc.jpg" alt="To kolleger i Respirare ser på løsningen sammen ved PC-en" loading="lazy"><figcaption><span class="eco-num">03</span><span class="eco-of">/05</span></figcaption></figure>
+          <div class="eco-body">
+            <span class="eco-tag"><span class="eco-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7.5 9l2.5 2-2.5 2M12.5 13h4"/></svg></span>Teknologi</span>
+            <h3>Business Central, ERP og IT</h3>
+            <p>Microsoft-partner som setter opp systemene, får dem til å snakke sammen og holder IT-hverdagen stabil og sikker.</p>
+            <ul><li>Microsoft Dynamics 365 Business Central</li><li>Bytte og implementering av ERP og lønn</li><li>IT-support, drift og sikkerhet</li><li>Tripletex, PowerOffice Go, Unimicro, Visma og 50+ systemer</li></ul>
+            <div class="eco-person"><img src="assets/img/team/p04.jpg" alt="Dag Fr. Salvesen" loading="lazy"><span><b>Dag Fr. Salvesen</b>Daglig leder, Dynamics Consulting</span></div>
+            <div class="eco-ctas"><a class="btn eco-btn" href="#kontakt" data-topic="ERP">Snakk med en ERP-rådgiver <span class="arr">→</span></a></div>
+          </div>
+        </article><article class="eco-panel" role="tabpanel" id="eco-panel-3" aria-labelledby="eco-tab-3" style="--cap:#e6bd62;--capink:#1d1606" hidden>
+          <figure class="eco-photo"><img src="assets/img/team/team-lounge.jpg" alt="Rådgivere fra Respirare i samtale i loungen på kontoret" loading="lazy"><figcaption><span class="eco-num">04</span><span class="eco-of">/05</span></figcaption></figure>
+          <div class="eco-body">
+            <span class="eco-tag"><span class="eco-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg></span>KI</span>
+            <h3>KI, data og automatisering</h3>
+            <p>Copilot, Claude eller ChatGPT? Vi finner verktøyene som passer, setter dem opp trygt og lærer opp de ansatte.</p>
+            <ul><li>KI for bedrifter</li><li>Dataplattform og innsikt</li><li>Automatisering mellom systemer</li><li>Digital transformasjon og prosjektledelse</li></ul>
+            <div class="eco-person"><img src="assets/img/team/p01.jpg" alt="Fredrik Nordland" loading="lazy"><span><b>Fredrik Nordland</b>Daglig leder, Respirare-gruppen</span></div>
+            <div class="eco-ctas"><a class="btn eco-btn" href="#kontakt" data-topic="KI">Book en KI-prat <span class="arr">→</span></a></div>
+          </div>
+        </article><article class="eco-panel" role="tabpanel" id="eco-panel-4" aria-labelledby="eco-tab-4" style="--cap:#d79a92;--capink:#200f0d" hidden>
+          <figure class="eco-photo"><img src="assets/img/team/team-summer.jpg" alt="Alle i Respirare jubler sammen på sommersamlingen på Flor &amp; Fjære" loading="lazy"><figcaption><span class="eco-num">05</span><span class="eco-of">/05</span></figcaption></figure>
+          <div class="eco-body">
+            <span class="eco-tag"><span class="eco-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.7-3.4 3-5.3 6-5.3s5.3 1.9 6 5.3"/><path d="M16 5a3 3 0 010 6M18 14c1.8.6 2.8 2.3 3.2 4.8"/></svg></span>HR og HMS</span>
+            <h3>HR, HMS og arbeidsmiljø</h3>
+            <p>Praktisk hjelp med personal, arbeidsmiljø og sykefravær, slik at du følger regelverket uten egen HR-avdeling.</p>
+            <ul><li>Rekruttering og onboarding</li><li>HMS-system og internkontroll</li><li>Sykefraværsoppfølging</li><li>Lederstøtte og arbeidsrett</li></ul>
+            <div class="eco-person"><img src="assets/img/team/p08.jpg" alt="Susanne Bakke" loading="lazy"><span><b>Susanne Bakke</b>Daglig leder, HR-HMS Partner</span></div>
+            <div class="eco-ctas"><a class="btn eco-btn" href="#kontakt" data-topic="HR">Få hjelp med HR <span class="arr">→</span></a></div>
+          </div>
+        </article>
       </div>
     </div>
   </div>
@@ -133,137 +223,6 @@
   </div>
 </section>
 
-<!-- PROOF -->
-<section class="proof" aria-label="Systemer vi jobber i">
-  <div class="wrap">
-    <span>Vi jobber i systemene du allerede bruker</span>
-    <div class="sys"><img class="ms" src="assets/img/logos/microsoft-partner.png" alt="Microsoft Partner" width="124" height="32"><b>Business Central</b><b>Tripletex</b><b>PowerOffice Go</b><b>Unimicro</b><b>Visma</b><b>24SevenOffice</b></div>
-  </div>
-</section>
-
-<section class="clients" aria-label="Kunder"><div class="wrap"><span>Bedrifter som har valgt Respirare</span><div class="logos"><img src="assets/img/logos/logo-meed.png" alt="Meed" loading="lazy"><img src="assets/img/logos/logo-metallteknikk.png" alt="Metallteknikk" loading="lazy"><img src="assets/img/logos/logo-novenco.png" alt="Novenco" loading="lazy"><img src="assets/img/logos/logo-nse-gruppen.png" alt="NSE Gruppen" loading="lazy"><img src="assets/img/logos/logo-seabrokers-chartering.png" alt="Seabrokers Chartering" loading="lazy"><img src="assets/img/logos/logo-byggpartnere.png" alt="Byggpartnere" loading="lazy"><img src="assets/img/logos/logo-altiskog.png" alt="AltiSkog" loading="lazy"><img src="assets/img/logos/logo-a-salong.png" alt="A-Salong" loading="lazy"><img src="assets/img/logos/logo-itreon.png" alt="Itreon" loading="lazy"></div></div></section>
-
-<!-- SERVICES -->
-<section class="band" id="tjenester">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Start med et regnskap du kan stole på</h2>
-      <p class="lead">Autoriserte regnskapskontorer i Kristiansand og Stavanger som tar hånd om hele eller deler av økonomiarbeidet, til fast pris.</p>
-    </div>
-    <div class="svc-grid">
-      <article class="svc feature">
-        <div class="txt">
-          <span class="tag">Mest valgt</span>
-          <h3 style="font-size:clamp(26px,2.6vw,34px)">Regnskap og lønn</h3>
-          <p>Autoriserte regnskapsførere som holder orden på tallene, leverer frister i tide og forteller deg hva tallene betyr for bedriften.</p>
-          <ul>
-            <li>Løpende bokføring og avstemming</li><li>Lønn, A-melding og feriepenger</li>
-            <li>MVA-oppgaver</li><li>Årsoppgjør og skattemelding</li>
-            <li>Fakturering og purring</li><li>Stiftelse og avvikling av AS</li>
-          </ul>
-          <div class="row">
-            <a class="btn btn-act" href="#tilbud">Få fastpristilbud <span class="arr">→</span></a>
-            <a class="btn btn-ghost" style="color:#eef6f4;border-color:rgb(255 255 255 / .35)" href="regnskap.html">Les mer om regnskap</a>
-          </div>
-        </div>
-        <video class="svc-video" src="assets/video/team-meeting.mp4" poster="assets/video/team-meeting-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ROOM TO GROW -->
-<section class="band grow" id="vekst">
-  <div class="wrap grow-wrap">
-    <div class="grow-intro">
-      <span class="kicker">Mer enn regnskap</span>
-      <h2>Bedriften din fortjener rom til å vokse</h2>
-      <p class="lead" style="margin-top:18px">Når regnskapet er på plass, kan du bygge videre med de samme folkene. Rådgiverne sitter i samme gruppe, kjenner tallene dine og trer inn når du trenger dem.</p>
-      <img class="grow-ph" src="assets/img/team/team-lounge.jpg" alt="Rådgivere fra Respirare i samtale i loungen på kontoret" loading="lazy">
-      <div class="hero-ctas" style="margin-top:24px"><a class="btn btn-act" href="#kontakt">Book en uforpliktende prat <span class="arr">→</span></a></div>
-    </div>
-    <div class="g-list">
-        <a class="g-row" href="#kontakt" data-topic="CFO">
-          <span class="g-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
-          <span class="g-txt"><b>CFO Partner</b><span>Økonomisjef på deltid: budsjett, likviditet og rapportering til styre og bank.</span></span>
-          <span class="g-who"><img src="assets/img/team/p02.jpg" alt="" loading="lazy"><span><b>Arnstein Sunde</b>Daglig leder, CFO Partner</span></span>
-          <span class="g-arr" aria-hidden="true">→</span>
-        </a>
-        <a class="g-row" href="#kontakt" data-topic="HR">
-          <span class="g-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg></span>
-          <span class="g-txt"><b>HR og HMS Partner</b><span>HMS, sykefravær og lederstøtte, uten egen HR-avdeling.</span></span>
-          <span class="g-who"><img src="assets/img/team/p08.jpg" alt="" loading="lazy"><span><b>Susanne Bakke</b>Daglig leder, HR-HMS Partner</span></span>
-          <span class="g-arr" aria-hidden="true">→</span>
-        </a>
-        <a class="g-row" href="#kontakt" data-topic="ERP">
-          <span class="g-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9l2.5 2L7 13M12 13h4"/></svg></span>
-          <span class="g-txt"><b>ERP og systemer</b><span>Microsoft-partner som setter opp og videreutvikler Business Central.</span></span>
-          <span class="g-who"><img src="assets/img/team/p04.jpg" alt="" loading="lazy"><span><b>Dag Fr. Salvesen</b>Daglig leder, Dynamics Consulting</span></span>
-          <span class="g-arr" aria-hidden="true">→</span>
-        </a>
-        <a class="g-row" href="#kontakt" data-topic="KI">
-          <span class="g-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg></span>
-          <span class="g-txt"><b>AI, data og automatisering</b><span>Copilot, Claude eller ChatGPT, satt opp trygt og tatt i bruk.</span></span>
-          <span class="g-who"><img src="assets/img/team/p01.jpg" alt="" loading="lazy"><span><b>Fredrik Nordland</b>Daglig leder, Respirare-gruppen</span></span>
-          <span class="g-arr" aria-hidden="true">→</span>
-        </a>
-        <a class="g-row" href="#kontakt" data-topic="IT">
-          <span class="g-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-          <span class="g-txt"><b>IT-drift og sikkerhet</b><span>Support, drift og sikkerhet med Microsoft 365 i bunn.</span></span>
-          <span class="g-who"><img src="assets/img/team/p15.jpg" alt="" loading="lazy"><span><b>Eskil Nordfjörd Jakobsen</b>Key account manager, eProvider IT Support</span></span>
-          <span class="g-arr" aria-hidden="true">→</span>
-        </a>
-        <a class="g-row" href="#kontakt" data-topic="Nettsider">
-          <span class="g-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
-          <span class="g-txt"><b>Nettsider og markedsføring</b><span>Nettsider, synlighet på Google og annonsering som gir henvendelser.</span></span>
-          <span class="g-who"></span>
-          <span class="g-arr" aria-hidden="true">→</span>
-        </a>
-    </div>
-  </div>
-</section>
-
-<!-- ONE PARTNER -->
-<section class="band dark" id="hvorfor">
-  <div class="wrap hub-wrap">
-    <div>
-      <span class="kicker">Hvorfor velge Respirare</span>
-      <h2>Én partner i stedet for fire leverandører</h2>
-      <p class="lead" style="margin-top:18px">De fleste små og mellomstore bedrifter kjøper regnskap ett sted, lønn et annet, og leier inn rådgivere ved behov. Hos oss sitter alt i samme hus, og din kontaktperson kjenner hele bildet.</p>
-      <div class="why">
-        <div><span class="n">kr</span><div><b>Fast pris, ingen overraskelser</b><p>Du vet hva regnskapet koster hver måned. Ekstraarbeid avtales alltid før det gjøres.</p></div></div>
-        <div><span class="n">1</span><div><b>Én fast kontaktperson</b><p>Samme regnskapsfører gjennom året, som kjenner bedriften din og følger deg opp.</p></div></div>
-        <div><span class="n">+</span><div><b>Rådgivere når du trenger dem</b><p>CFO, HR og ERP-spesialister er kolleger, ikke underleverandører. Det gir raskere og bedre svar.</p></div></div>
-        <div><span class="n">⌂</span><div><b>Lokale kontorer, digitalt samarbeid</b><p>Kontorer i Kristiansand, Sandnes og Mandal. Møt oss der, eller på Teams fra hvor som helst i Norge.</p></div></div>
-      </div>
-    </div>
-    <div class="hub" id="hub" role="img" aria-label="Diagram: din bedrift i midten med regnskap, lønn, årsoppgjør, CFO Partner, HR og HMS og ERP rundt, alt samlet hos Respirare"><svg></svg></div>
-  </div>
-</section>
-
-<!-- COMPARE -->
-<section class="band">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Hva du får med Respirare</h2>
-      <p class="lead">Sammenlignet med å føre regnskapet selv.</p>
-    </div>
-    <div class="vs">
-      <div class="vs-card vs-us">
-        <div class="vs-head"><span class="vs-title">Respirare</span></div>
-        <ul><li style="--i:0"><span class="vs-ico" aria-hidden="true">✓</span><span class="vs-l">Fast månedspris</span><b>Alltid</b></li><li style="--i:1"><span class="vs-ico" aria-hidden="true">✓</span><span class="vs-l">Fast kontaktperson</span><b>Ja</b></li><li style="--i:2"><span class="vs-ico" aria-hidden="true">✓</span><span class="vs-l">Autorisert regnskapsfører</span><b>Ja</b></li><li style="--i:3"><span class="vs-ico" aria-hidden="true">✓</span><span class="vs-l">CFO-rådgivning i samme hus</span><b>Ja</b></li><li style="--i:4"><span class="vs-ico" aria-hidden="true">✓</span><span class="vs-l">HR og HMS-støtte</span><b>Ja</b></li><li style="--i:5"><span class="vs-ico" aria-hidden="true">✓</span><span class="vs-l">ERP-implementering</span><b>Microsoft-partner</b></li></ul>
-        <div class="vs-time"><span class="vs-l">Tid du bruker på økonomi</span><b>Minimal</b><i class="vs-bar" style="--w:18%"><i></i></i></div>
-      </div>
-      <div class="vs-mid" aria-hidden="true">vs</div>
-      <div class="vs-card vs-diy">
-        <div class="vs-head"><span class="vs-title">Gjøre det selv</span></div>
-        <ul><li style="--i:0"><span class="vs-ico" aria-hidden="true">✕</span><span class="vs-l">Fast månedspris</span><b>Kun systemkostnad</b></li><li style="--i:1"><span class="vs-ico" aria-hidden="true">✕</span><span class="vs-l">Fast kontaktperson</span><b>–</b></li><li style="--i:2"><span class="vs-ico" aria-hidden="true">✕</span><span class="vs-l">Autorisert regnskapsfører</span><b>–</b></li><li style="--i:3"><span class="vs-ico" aria-hidden="true">✕</span><span class="vs-l">CFO-rådgivning i samme hus</span><b>–</b></li><li style="--i:4"><span class="vs-ico" aria-hidden="true">✕</span><span class="vs-l">HR og HMS-støtte</span><b>–</b></li><li style="--i:5"><span class="vs-ico" aria-hidden="true">✕</span><span class="vs-l">ERP-implementering</span><b>–</b></li></ul>
-        <div class="vs-time"><span class="vs-l">Tid du bruker på økonomi</span><b>Mye</b><i class="vs-bar" style="--w:92%"><i></i></i></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- PROCESS -->
 <section class="band" style="background:var(--mist-2);border-block:1px solid var(--line)">
@@ -364,7 +323,7 @@
 
 <!-- ABOUT -->
 <section class="band cine" id="om-oss">
-  <div class="cine-bg"><img src="assets/img/team/team-summer.jpg" alt="Alle i Respirare jubler sammen på sommersamlingen på Flor &amp; Fjære" loading="lazy"></div>
+  <div class="cine-bg cine-plain" aria-hidden="true"></div>
   <div class="wrap">
     <span class="kicker">Om Respirare</span>
     <h2 class="cine-title">Ekte mennesker, ikke et callsenter</h2>
@@ -404,7 +363,7 @@
 
 <!-- CONSULTATION -->
 <section class="band dark kontakt-x" id="kontakt">
-  <div class="k-bg" aria-hidden="true"><img src="assets/img/team/team-kristiansand.jpg" alt="" loading="lazy"></div>
+  <div class="k-bg k-plain" aria-hidden="true"></div>
   <div class="wrap consult">
     <div>
       <span class="kicker">Gratis og uforpliktende</span>
@@ -461,7 +420,7 @@
         <a class="logo" href="#"><img src="assets/logo-light.svg" alt="Respirare" width="158" height="44"></a>
         <p>Regnskap, rådgivning, systemer og KI. Kontorer i Kristiansand, Sandnes og Mandal.</p>
       </div>
-      <div><h4>Tjenester</h4><a href="regnskap.html">Regnskap og lønn</a><a href="#tjenester">CFO Partner</a><a href="#tjenester">HR og HMS</a><a href="#tjenester">ERP og systemer</a></div>
+      <div><h4>Tjenester</h4><a href="regnskap.html">Regnskap og lønn</a><a href="#okosystem">CFO Partner</a><a href="#okosystem">HR og HMS</a><a href="#okosystem">ERP og systemer</a></div>
       <div><h4>Respirare</h4><a href="#om-oss">Om oss</a><a href="#priser">Priser</a><a href="#faq">Spørsmål og svar</a><a href="#om-oss">Jobb hos oss</a></div>
       <div><h4>Kontakt</h4><a href="#kontakt">Book samtale</a><a href="#tilbud">Få fastpristilbud</a><a href="regnskap.html#kristiansand">Kristiansand</a><a href="regnskap.html#stavanger">Stavanger og Sandnes</a></div>
     </div>
@@ -471,11 +430,12 @@
 
 <div class="mcta"><a class="btn btn-ghost" href="tel:+4746929222">Ring oss</a><a class="btn btn-act" href="#tilbud">Få tilbud</a></div>
 
-<script src="assets/main.js?v=202612080546"></script>
-<script src="assets/i18n.js?v=202612080546"></script>
-<script src="assets/vendor/lenis.min.js?v=202612080546"></script>
-<script src="assets/motion.js?v=202612080546"></script>
-<script src="assets/hz.js?v=202612080546"></script>
-<script src="assets/responsive.js?v=202612080546"></script>
+<script src="assets/main.js?v=202612080611"></script>
+<script src="assets/i18n.js?v=202612080611"></script>
+<script src="assets/vendor/lenis.min.js?v=202612080611"></script>
+<script src="assets/motion.js?v=202612080611"></script>
+<script src="assets/hz.js?v=202612080611"></script>
+<script src="assets/responsive.js?v=202612080611"></script>
+<script src="assets/eco.js?v=202612080611"></script>
 </body>
 </html>
