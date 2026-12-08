@@ -18,6 +18,7 @@
     flows.forEach((l, i) => l.classList.toggle('on', i === cur));
     stage.style.setProperty('--cap', color); eco.style.setProperty('--cap', color);
     window.respirareI18n?.apply(panels[cur]);
+    document.querySelectorAll('.hz-cap').forEach(a => a.setAttribute('aria-current', +a.dataset.cap === cur ? 'true' : 'false'));
     if (focus) tabs[cur].focus();
   };
   const stop = () => { touched = true; clearInterval(timer); };
@@ -58,7 +59,7 @@
 
   // hero chips follow the pointer for depth
   const hz = document.querySelector('.hz'), caps = document.querySelector('.hz-caps');
-  if (hz && caps && fine && !reduce) {
+  if (false) {
     let mx = 0, my = 0, tx = 0, ty = 0;
     hz.addEventListener('pointermove', e => { const r = hz.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; });
     hz.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
