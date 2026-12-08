@@ -50,3 +50,22 @@ b,strong,.btn,.eco-core b,.eco-tag,.eco-person b,.why b,.ccard b,.person b,.hz-p
 /* ---------- small print and captions ---------- */
 .note,.eco-proof li,.hz-people,.person,.eco-person,.who span,.assure span{font-size:var(--fs-small)}
 .ref blockquote,.quote blockquote{font-weight:400!important;letter-spacing:-.012em;line-height:1.4}
+
+/* ---------- "Om Respirare": people first, then text, then figures ---------- */
+.cine>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,80px);
+  grid-template-areas:"ring ring" "kick text" "title text" "figs figs";align-items:start}
+.cine .cine-foot{display:contents}
+.cine .pring-stage{grid-area:ring;margin:0 0 clamp(40px,5vw,72px)!important}
+.cine .kicker{grid-area:kick;align-self:end}
+.cine .cine-title{grid-area:title;margin:0}
+.cine .cine-text{grid-area:text;align-self:end}
+.cine .figs{grid-area:figs;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(40px,5vw,64px)!important}
+.cine .figs div{padding-top:18px}
+.cine .figs b{font-size:clamp(40px,4.2vw,64px)!important;line-height:1}
+.cine .figs span{font-size:var(--fs-small);margin-top:6px;display:block}
+@media(max-width:899px){
+  .cine>.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"kick" "title" "text" "figs" "ring"}
+  .cine .cine-text{margin-top:20px}
+  .cine .pring-stage{margin:clamp(40px,8vw,64px) 0 0!important}
+}
+.cine .cine-title{translate:none!important}
