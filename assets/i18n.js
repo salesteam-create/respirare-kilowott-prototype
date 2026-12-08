@@ -325,6 +325,9 @@
     "Book en KI-prat": "Book an AI chat",
     "Få hjelp med HR": "Get help with HR",
     "Les mer om regnskap →": "Read more about accounting →",
+    "Fastpris": "Fixed price",
+    "Slik bytter du": "How switching works",
+    "Kundereferanser": "Client references",
     /* dynamic: hub diagram and form confirmation */
     "Løpende bokføring": "Ongoing bookkeeping", "Lønn og A-melding": "Payroll and A-melding", "Skatt og årsregnskap": "Tax and annual accounts",
     "Rådgivning og styring": "Advice and control", "Personal og arbeidsmiljø": "People and workplace", "Business Central m.fl.": "Business Central etc.",

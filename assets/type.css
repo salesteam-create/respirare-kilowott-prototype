@@ -1,0 +1,52 @@
+/* Typographic system: refined Scandinavian editorial. Loaded last on every page.
+   Four sizes, two weights (400 / 500), one label style, one section rhythm. */
+:root{
+  --fs-display:clamp(44px,5vw,80px);
+  --fs-h2:clamp(32px,3.3vw,50px);
+  --fs-h3:clamp(20px,1.55vw,24px);
+  --fs-lead:clamp(17px,1.25vw,19px);
+  --fs-small:14px;
+  --fs-label:13px;
+  --sec:clamp(88px,10vw,148px);
+  --head-gap:clamp(40px,4.6vw,64px);
+}
+body{font-weight:400;letter-spacing:-.003em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+
+/* ---------- display and headings: light weight, tight leading ---------- */
+h1,.hz-title,.lp-hero h1{font-size:var(--fs-display)!important;font-weight:400!important;line-height:1.03;letter-spacing:-.034em}
+h2,.eco-head h2,.cine-title,.kontakt-x h2,.quote-intro h2,.faq h2{font-size:var(--fs-h2)!important;font-weight:400!important;line-height:1.08!important;letter-spacing:-.026em!important;max-width:18ch}
+.sec-head h2,.eco-head h2{max-width:16ch}
+h3,.eco-body h3,.kontakt-x .form-card h3,.form-card h3,.plan h3,.step h3,.svc h3{font-size:var(--fs-h3)!important;font-weight:500!important;line-height:1.25!important;letter-spacing:-.012em!important}
+.hz-title .w2{color:var(--sage)!important}
+
+/* ---------- body text ---------- */
+.lead,.eco-head .lead,.quote-intro .lead,.cine .lead{font-size:var(--fs-lead)!important;line-height:1.6;font-weight:400}
+h1+.lead,h2+.lead,h2+p.lead{margin-top:20px}
+p,li{line-height:1.65}
+
+/* ---------- one label style above every heading ---------- */
+.kicker,.hz-kicker{display:inline-flex!important;align-items:center;gap:12px;margin:0 0 18px!important;padding:0!important;border-radius:0!important;background:none!important;
+  font:500 var(--fs-label)/1.4 'Google Sans',system-ui,sans-serif!important;letter-spacing:.02em;color:var(--sage)!important;text-shadow:none!important}
+.kicker::before,.hz-kicker::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7;flex:none}
+.dark .kicker,.cine .kicker,.kontakt-x .kicker{color:#c9d4bf!important}
+
+/* ---------- weights: nothing heavier than 500 ---------- */
+b,strong,.btn,.eco-core b,.eco-tag,.eco-person b,.why b,.ccard b,.person b,.hz-people b,.who div,.g-txt b,.plan .pop-tag,.tag,.legend,.field label,
+.nav a,.top .tel,.hz-tile,.chip span,.faq summary,.mnav a,.hz-cap[aria-current=true],.vs b,.eco-name,.pr .more,.estimate b,.contact-list b{font-weight:500!important}
+.plan .price,.figs b,.eco-num,.hz-tile{font-weight:400!important}
+.plan .price{letter-spacing:-.03em}
+.btn{font-size:15px;letter-spacing:.005em}
+.nav a{font-weight:400!important;letter-spacing:.005em}
+
+/* ---------- one section rhythm ---------- */
+.band:not([style*="padding-top:0"]),.eco,.quote-band,.kontakt-x,.cine{padding-top:var(--sec)!important}
+.band,.eco,.quote-band,.kontakt-x,.cine{padding-bottom:var(--sec)!important}
+.band:has(+ .dark){padding-bottom:calc(var(--sec) + 44px)!important}
+@media(max-width:700px){.band:has(+ .dark){padding-bottom:calc(var(--sec) + 28px)!important}}
+.cine{min-height:0!important}
+.sec-head,.eco-head{margin-bottom:var(--head-gap)!important}
+.sec-head{align-items:end}
+
+/* ---------- small print and captions ---------- */
+.note,.eco-proof li,.hz-people,.person,.eco-person,.who span,.assure span{font-size:var(--fs-small)}
+.ref blockquote,.quote blockquote{font-weight:400!important;letter-spacing:-.012em;line-height:1.4}
