@@ -131,3 +131,4 @@ b,strong,.btn,.eco-core b,.eco-tag,.eco-person b,.why b,.ccard b,.person b,.hz-p
   .sw-media{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 28%,#000 74%,transparent 100%);
     mask-image:linear-gradient(90deg,transparent 0%,#000 40%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 28%,#000 74%,transparent 100%)}
 }
+.sw-video{filter:sepia(.14) saturate(.9) contrast(.96) brightness(1.02)!important}
