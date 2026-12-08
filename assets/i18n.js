@@ -340,6 +340,7 @@
     "Trygg IT for nye ansatte": "Secure IT for new hires",
     "Smartere rekruttering og rutiner": "Smarter recruiting and routines",
     "Hvorfor bytte": "Why switch",
+    "Gratis samtale, på telefon eller Teams": "Free call, by phone or on Teams",
     /* dynamic: hub diagram and form confirmation */
     "Løpende bokføring": "Ongoing bookkeeping", "Lønn og A-melding": "Payroll and A-melding", "Skatt og årsregnskap": "Tax and annual accounts",
     "Rådgivning og styring": "Advice and control", "Personal og arbeidsmiljø": "People and workplace", "Business Central m.fl.": "Business Central etc.",

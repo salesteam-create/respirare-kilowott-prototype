@@ -80,7 +80,7 @@
     const stepRails = $$('.steps').map(st => {
       const line = document.createElement('div'); line.className = 'm-line'; line.setAttribute('aria-hidden', 'true'); line.innerHTML = '<i></i>';
       st.appendChild(line);
-      return { st, fill: line.firstChild, steps: $$('.step', st), cur: 0 };
+      return { st, fill: line.firstChild, steps: $$('.step', st), cur: 0, axis: st.classList.contains('vert') ? 'Y' : 'X' };
     });
 
     // decorative cursor extras (portrait peek, magnetic buttons) are switched off to keep motion focused
@@ -126,7 +126,7 @@
           if (r.bottom < -100 || r.top > vh + 100) return;
           const target = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (vh * 0.55)));
           rl.cur += (target - rl.cur) * 0.08;
-          rl.fill.style.transform = `scaleX(${rl.cur.toFixed(4)})`;
+          rl.fill.style.transform = `scale${rl.axis}(${rl.cur.toFixed(4)})`;
           rl.steps.forEach((s, i) => s.classList.toggle('reached', rl.cur > i / rl.steps.length + 0.01));
         });
         requestAnimationFrame(railLoop);
