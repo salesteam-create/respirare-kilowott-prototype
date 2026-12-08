@@ -112,3 +112,10 @@ html.motion .hz-bar>:nth-child(2){transition-delay:1.25s}html.motion .hz-bar>:nt
 }
 @media(min-width:900px){.hz-head{max-width:min(34vw,640px)}.hz-title{font-size:clamp(42px,4.6vw,88px)}.hz-bg{left:34%;width:66%}}
 @media(min-width:900px){.hz-wash{background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 35%,color-mix(in srgb,var(--bg) 75%,transparent) 41%,color-mix(in srgb,var(--bg) 25%,transparent) 48%,transparent 56%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 35%,transparent),transparent 22%),radial-gradient(60% 70% at 72% 40%,rgb(245 131 88 / .10),transparent 70%)}}
+
+/* hero bar without the lead text: CTA tile on the left */
+.hz-bar{grid-template-columns:auto minmax(0,1fr)}
+@media(min-width:900px){
+  .hz-bar{display:flex!important;justify-content:flex-end;align-items:flex-end;gap:clamp(16px,2vw,32px);left:auto;width:62%}
+  .hz-side{align-items:flex-end}
+}

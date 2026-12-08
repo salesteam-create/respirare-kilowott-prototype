@@ -19,7 +19,10 @@
       if (need > avail) title.style.fontSize = (parseFloat(getComputedStyle(title).fontSize) * avail / need * 0.98).toFixed(1) + 'px';
     };
     const size = () => {
-      if (innerWidth >= 900) scene.style.height = Math.max(560, Math.min(1000, innerHeight - hz.getBoundingClientRect().top - scrollY)) + 'px';
+      if (innerWidth >= 900) {
+        const need = head.offsetTop + head.offsetHeight + 40;   // headline + chips always fit inside the photo area
+        scene.style.height = Math.max(560, need, Math.min(1000, innerHeight - hz.getBoundingClientRect().top - scrollY)) + 'px';
+      }
       else scene.style.height = '';
     };
     const place = () => {
