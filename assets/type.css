@@ -88,35 +88,46 @@ b,strong,.btn,.eco-core b,.eco-tag,.eco-person b,.why b,.ccard b,.person b,.hz-p
   .hz-caps{max-width:540px}
 }
 
-/* ================= switching process: video beside a vertical step rail ================= */
-.sw-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:stretch}
-.sw-media{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#2c3229;min-height:560px;box-shadow:0 40px 70px -46px rgb(20 18 14 / .55)}
-.sw-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.sw-media::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(180deg,transparent,rgb(28 26 22 / .55));pointer-events:none}
-.sw-cap{position:absolute;left:20px;right:20px;bottom:20px;z-index:1;display:inline-flex;align-items:center;gap:10px;color:#fff;font-size:var(--fs-small);font-weight:500;line-height:1.4}
-.sw-dot{width:8px;height:8px;border-radius:50%;background:var(--coral);flex:none;box-shadow:0 0 0 0 rgb(245 131 88 / .6);animation:sw-pulse 2.4s ease-out infinite}
-@keyframes sw-pulse{0%{box-shadow:0 0 0 0 rgb(245 131 88 / .55)}70%,100%{box-shadow:0 0 0 10px rgb(245 131 88 / 0)}}
-.sw-body{display:flex;flex-direction:column;justify-content:center;min-width:0}
+/* ================= switching process: steps over a video that melts into the background ================= */
+.sw{position:relative;overflow:hidden;isolation:isolate}
+.sw-grid{position:static;display:block}
+.sw-body{position:relative;z-index:1;max-width:560px;min-width:0}
+.sw-media{position:absolute;z-index:0;top:0;bottom:0;right:0;width:62%;margin:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%),linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 42%),linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%);
+  mask-composite:intersect}
+.sw-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;filter:saturate(.85) contrast(.95) brightness(1.04)}
+.sw-media::after{content:"";position:absolute;inset:0;background:var(--mist-2);opacity:.12}
+.sw-cap{display:none}
 .sw .sec-head{display:block!important}
 .sw .sec-head .lead{margin-top:20px;max-width:46ch}
 /* vertical rail */
 .steps.vert{display:flex!important;flex-direction:column;gap:0;padding-left:34px;margin:0}
-.steps.vert .step{padding:0 0 30px}
+.steps.vert .step{padding:0 0 30px;border-top:0!important}
 .steps.vert .step:last-child{padding-bottom:0}
 .steps.vert::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
 .steps.vert .m-line{display:block!important;left:6px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
 .steps.vert .m-line i{height:100%;width:100%;transform:scaleY(0);transform-origin:50% 0}
 .steps.vert .step::after{display:block!important;left:-34px;top:2px}
 .steps.vert .step h3{padding-top:4px;margin:4px 0 6px}
-.steps.vert .step p{margin:0;max-width:52ch}
+.steps.vert .step p{margin:0;max-width:46ch}
 .sw .hero-ctas{margin-top:clamp(28px,3vw,40px)}
+@media(min-width:900px) and (max-width:1199px){.sw-body{max-width:480px}.sw-media{width:58%}}
+/* tablets and phones: the video becomes a full-width band under the steps, fading in at the top */
 @media(max-width:899px){
-  .sw-grid{grid-template-columns:minmax(0,1fr)}
-  .sw-media{order:2;min-height:0;aspect-ratio:4/5;max-height:560px}
-  .sw-body{order:1}
+  .sw-grid{display:flex;flex-direction:column}
+  .sw-media{position:relative;order:2;width:auto;margin:clamp(24px,5vw,40px) calc(-1 * max(5vw,16px)) calc(-1 * var(--sec)) ;aspect-ratio:16/10;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%)}
+  .sw-video{object-position:60% 35%}
 }
-@media(max-width:599px){.sw-media{aspect-ratio:4/5}}
-@media(prefers-reduced-motion:reduce){.sw-dot{animation:none}}
-.steps.vert .step{border-top:0!important}
-@media(min-width:600px) and (max-width:899px){.sw-media{aspect-ratio:3/2;max-height:none;width:100%}.sw-video{object-position:center 22%}}
-@media(max-width:599px){.sw-media{max-height:none;width:100%}}
+/* desktop: show the whole landscape frame, centred, so faces are not cropped */
+@media(min-width:900px){
+  .sw-media{top:50%;bottom:auto;height:auto;aspect-ratio:16/9;translate:0 -50%;width:64%}
+  .sw-video{object-position:center}
+}
+@media(min-width:900px) and (max-width:1199px){.sw-media{width:62%}}
+@media(min-width:900px){
+  .sw-media{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 28%,#000 74%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0%,#000 40%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 28%,#000 74%,transparent 100%)}
+}
