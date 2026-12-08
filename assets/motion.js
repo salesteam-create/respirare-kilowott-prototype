@@ -447,7 +447,8 @@
         const target = id && document.getElementById(id);
         if (!target) return;
         e.preventDefault();
-        lenis.scrollTo(target, { offset: -90, duration: 1.4 });
+        // measure from the real scroll position: Lenis's own count can drift after an earlier jump
+        lenis.scrollTo(Math.max(0, target.getBoundingClientRect().top + scrollY - 90), { duration: 1.4 });
       });
     }
   }

@@ -48,33 +48,40 @@
   // hero chips jump to the section with that capability open
   document.querySelectorAll('.hz-cap').forEach(a => a.addEventListener('click', () => { stop(); select(+a.dataset.cap); }));
 
-  // orbit: the five services drift slowly around "your business"; lines follow them
+  // orbit: the five services drift slowly around "your business"; lines follow them.
+  // Tiles move with transforms (no layout work per frame), the speed eases in and out, and each tile breathes on its own rhythm.
   if (stage.classList.contains('v3')) {
     const svgLinks = [...eco.querySelectorAll('.eco-link')];
-    const R = 200, C = 300, PERIOD = 120; // seconds per revolution
-    let theta = 0, speed = 1, target = 1, last = 0, visible = false;
+    const R = 200, C = 300, PERIOD = 150; // seconds per revolution
+    let theta = 0, speed = 0, target = 1, last = 0, visible = false, size = tilt.clientWidth;
+    new ResizeObserver(() => { size = tilt.clientWidth; place(performance.now()); }).observe(tilt);
     const place = t => {
+      const k = size / 600;
       const pts = tabs.map((n, i) => {
         const a = (-90 + i * 72) * Math.PI / 180 + theta;
-        const bob = reduce ? 0 : Math.sin(t * 0.0011 + i * 1.3) * 5;
+        const bob = reduce ? 0 : Math.sin(t / 1000 * (2 * Math.PI / (7 + i * .6)) + i * 1.7) * 3.2;
         const x = C + R * Math.cos(a), y = C + R * Math.sin(a) + bob;
-        n.style.setProperty('--x', (x / 6).toFixed(3) + '%'); n.style.setProperty('--y', (y / 6).toFixed(3) + '%');
+        n.style.setProperty('--px', (x * k).toFixed(2) + 'px'); n.style.setProperty('--py', (y * k).toFixed(2) + 'px');
         return [x, y];
       });
-      spokes.forEach((l, i) => { l.setAttribute('x2', pts[i][0].toFixed(1)); l.setAttribute('y2', pts[i][1].toFixed(1)); });
+      spokes.forEach((l, i) => { l.setAttribute('x2', pts[i][0].toFixed(2)); l.setAttribute('y2', pts[i][1].toFixed(2)); });
       svgLinks.forEach(l => { const a = pts[+l.dataset.a], b = pts[+l.dataset.b];
-        l.setAttribute('x1', a[0].toFixed(1)); l.setAttribute('y1', a[1].toFixed(1)); l.setAttribute('x2', b[0].toFixed(1)); l.setAttribute('y2', b[1].toFixed(1)); });
+        l.setAttribute('x1', a[0].toFixed(2)); l.setAttribute('y1', a[1].toFixed(2)); l.setAttribute('x2', b[0].toFixed(2)); l.setAttribute('y2', b[1].toFixed(2)); });
     };
     place(0);
     if (!reduce) {
-      stage.addEventListener('pointerenter', () => { target = .15; });
+      stage.addEventListener('pointerenter', () => { target = 0; });
       stage.addEventListener('pointerleave', () => { target = 1; });
       stage.addEventListener('focusin', () => { target = 0; });
       stage.addEventListener('focusout', () => { target = 1; });
-      new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; }), { rootMargin: '100px' }).observe(stage);
+      new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (!visible) speed = 0; }), { rootMargin: '80px' }).observe(stage);
       const loop = t => {
-        const dt = Math.min(64, t - (last || t)); last = t;
-        if (visible) { speed += (target - speed) * .04; theta += speed * dt / 1000 * (2 * Math.PI / PERIOD); place(t); }
+        const dt = Math.min(50, t - (last || t)); last = t;
+        if (visible && !document.hidden) {
+          speed += (target - speed) * (1 - Math.exp(-dt / 900)); // gentle ease in and out, frame-rate independent
+          theta += speed * dt / 1000 * (2 * Math.PI / PERIOD);
+          place(t);
+        }
         requestAnimationFrame(loop);
       };
       requestAnimationFrame(loop);

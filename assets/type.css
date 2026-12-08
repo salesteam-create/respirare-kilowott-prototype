@@ -150,3 +150,21 @@ b,strong,.btn,.eco-core b,.eco-tag,.eco-person b,.why b,.ccard b,.person b,.hz-p
   .eco-proof{grid-row:4;grid-template-columns:minmax(0,1fr);row-gap:10px!important;margin-top:24px!important}
   .eco-proof li{padding:0!important;border-left:0!important;white-space:normal}
 }
+
+/* ================= final polish: one family of dark sections, clean overlaps ================= */
+/* the trust bar keeps room for the dark section that laps over it */
+.clients:has(+ .dark){padding-bottom:calc(8px + 44px)!important}
+@media(max-width:700px){.clients:has(+ .dark){padding-bottom:calc(8px + 28px)!important}}
+/* "Om Respirare": same deep green as the other dark sections, same rounded overlap in and out */
+.cine{position:relative;z-index:2;margin-top:-44px;border-radius:44px 44px 0 0;padding-bottom:calc(var(--sec) + 44px)!important}
+.cine-plain{background:radial-gradient(60% 55% at 85% 8%,rgb(245 131 88 / .1),transparent 70%),radial-gradient(55% 55% at 8% 95%,rgb(157 181 143 / .1),transparent 70%),#2a2f27!important}
+.band:has(+ .cine){padding-bottom:calc(var(--sec) + 44px)!important}
+.cine + .band{position:relative;z-index:3;margin-top:-44px;border-radius:44px 44px 0 0;background:var(--bg)}
+@media(max-width:700px){
+  .cine{margin-top:-28px;border-radius:28px 28px 0 0;padding-bottom:calc(var(--sec) + 28px)!important}
+  .band:has(+ .cine){padding-bottom:calc(var(--sec) + 28px)!important}
+  .cine + .band{margin-top:-28px;border-radius:28px 28px 0 0}
+}
+/* footer continues the consultation section's green instead of switching to black */
+footer{background:#252922!important;border-top:1px solid rgb(243 239 231 / .07)}
+.cine:has(.cine-plain)::before{display:none}.cine:has(.cine-plain){background:#2a2f27!important}
